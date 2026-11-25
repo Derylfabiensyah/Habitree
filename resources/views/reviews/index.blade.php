@@ -1,0 +1,172 @@
+@extends('layouts.app')
+
+@section('title', 'Guild Hall (Peer-Review) — Habitree')
+
+@section('content')
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <!-- Guild Hall Header & Reviewer Incentive Stats -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-xs font-bold text-amber-400 mb-2">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                <span>Guild Hall &bull; Validasi Komunitas</span>
+            </div>
+            <h1 class="font-display font-bold text-2xl sm:text-3xl text-slate-50">Bantu Review Quest Adventurer Lain</h1>
+            <p class="text-sm text-slate-400 mt-1 max-w-2xl">
+                Antrean cerdas ini hanya menampilkan bukti quest dari node yang sudah kamu selesaikan sendiri. Setiap review memberimu <strong class="text-amber-400">+15 XP</strong>, dan 2 Approve meluluskan quest temanmu!
+            </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 shrink-0">
+            <div class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-center">
+                <div class="font-display font-bold text-xl text-cyan-400">{{ $masteredCount }}</div>
+                <div class="text-[11px] text-slate-400">Quest Lulus</div>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-center">
+                <div class="font-display font-bold text-xl text-emerald-400">{{ $reviewsCount }}</div>
+                <div class="text-[11px] text-slate-400">Review Kamu</div>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-center">
+                <div class="font-display font-bold text-xl text-amber-400">+{{ $reviewXpEarned }}</div>
+                <div class="text-[11px] text-slate-400">XP Review</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Smart Queue List -->
+    @if($queue->isEmpty())
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-10 text-center space-y-3">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center text-slate-400">
+                <i data-lucide="inbox" class="w-7 h-7"></i>
+            </div>
+            @if($masteredCount === 0)
+                <h2 class="font-display font-bold text-xl text-slate-100">Belum Ada Quest yang Bisa Kamu Review</h2>
+                <p class="text-sm text-slate-400 max-w-md mx-auto">
+                    Selesaikan minimal 1 quest di Skill Tree terlebih dahulu agar kamu berhak memvalidasi bukti adventurer lain untuk node yang sama.
+                </p>
+            @else
+                <h2 class="font-display font-bold text-xl text-slate-100">Antrean Guild Hall Sedang Bersih!</h2>
+                <p class="text-sm text-slate-400 max-w-md mx-auto">
+                    Semua bukti quest milik pemain lain untuk {{ $masteredCount }} node yang kamu kuasai sudah selesai kamu tinjau atau belum ada kiriman baru.
+                </p>
+            @endif
+            <div class="pt-2">
+                <a href="{{ route('dashboard') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-display font-bold text-sm transition">
+                    <i data-lucide="git-fork" class="w-4 h-4"></i>
+                    <span>Kembali ke Skill Tree</span>
+                </a>
+            </div>
+        </div>
+    @else
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            @foreach($queue as $submission)
+                @php
+                    $tree = $submission->node->skillTree;
+                    $approveCount = $submission->peerReviews->where('decision', 'approve')->count();
+                    $rejectCount = $submission->peerReviews->where('decision', 'reject')->count();
+                    $badgeColor = match($tree->accent_color) {
+                        'amber' => 'text-amber-400 bg-amber-400/10 border-amber-400/30',
+                        'cyan' => 'text-cyan-400 bg-cyan-400/10 border-cyan-400/30',
+                        'emerald' => 'text-emerald-400 bg-emerald-400/10 border-emerald-400/30',
+                        default => 'text-cyan-400 bg-cyan-400/10 border-cyan-400/30',
+                    };
+                @endphp
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between gap-5">
+                    <div class="space-y-4">
+                        <!-- Card Header -->
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-bold {{ $badgeColor }}">
+                                    {{ $tree->title }} &bull; Node {{ $submission->node->node_number }}
+                                </span>
+                                <h2 class="font-display font-bold text-lg text-slate-50 mt-2">{{ $submission->node->title }}</h2>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-slate-950 border border-slate-800 text-xs font-semibold text-amber-300 shrink-0">
+                                {{ $approveCount }}/2 Approve
+                            </span>
+                        </div>
+
+                        <!-- Submitter Info -->
+                        <div class="flex items-center justify-between text-xs text-slate-400 pb-3 border-b border-slate-800">
+                            <div class="flex items-center gap-2">
+                                <div class="w-6 h-6 rounded-full bg-slate-800 text-slate-200 font-display font-bold flex items-center justify-center">
+                                    {{ strtoupper(mb_substr($submission->user->name, 0, 1)) }}
+                                </div>
+                                <span class="text-slate-200 font-semibold">{{ $submission->user->name }}</span>
+                                <span>(Lv. {{ $submission->user->level }})</span>
+                            </div>
+                            <span>{{ $submission->created_at->diffForHumans() }}</span>
+                        </div>
+
+                        <!-- Quest Criteria Reference -->
+                        <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 text-xs text-slate-400">
+                            <span class="font-semibold text-slate-300">Syarat Misi:</span> {{ $submission->node->quest_prompt }}
+                        </div>
+
+                        <!-- Proof Text -->
+                        @if($submission->proof_text)
+                            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100 whitespace-pre-line">
+                                {{ $submission->proof_text }}
+                            </div>
+                        @endif
+
+                        <!-- Proof Image -->
+                        @if($submission->proof_image_path)
+                            <div>
+                                <img src="{{ asset('storage/' . $submission->proof_image_path) }}"
+                                     alt="Bukti quest {{ $submission->node->title }}"
+                                     class="w-full max-h-64 rounded-xl border border-slate-800 object-cover">
+                            </div>
+                        @endif
+
+                        <!-- Existing Partial Reviews -->
+                        @if($submission->peerReviews->isNotEmpty())
+                            <div class="text-xs text-slate-400 space-y-1">
+                                <div class="font-semibold text-slate-300">Review sebelumnya ({{ $approveCount }} Approve, {{ $rejectCount }} Reject):</div>
+                                @foreach($submission->peerReviews as $existingReview)
+                                    <div class="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800">
+                                        <span class="{{ $existingReview->decision === 'approve' ? 'text-emerald-400' : 'text-red-400' }} font-bold uppercase">{{ $existingReview->decision }}</span>:
+                                        {{ $existingReview->feedback }}
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endif
+                    </div>
+
+                    <!-- Review Form -->
+                    <form method="POST" action="{{ route('reviews.store', $submission->id) }}" class="space-y-3 pt-4 border-t border-slate-800">
+                        @csrf
+                        <div>
+                            <label for="feedback-{{ $submission->id }}" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                                Feedback Wajib untuk Adventurer
+                            </label>
+                            <textarea id="feedback-{{ $submission->id }}"
+                                      name="feedback"
+                                      rows="2"
+                                      required
+                                      minlength="5"
+                                      placeholder="Tulis apresiasi atau alasan perbaikan secara konstruktif (min. 5 karakter)..."
+                                      class="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 text-slate-100 px-3.5 py-2.5 text-sm outline-none"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="submit"
+                                    name="decision"
+                                    value="reject"
+                                    class="py-2.5 px-4 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/40 text-red-300 font-display font-bold text-sm transition cursor-pointer">
+                                Reject (+15 XP)
+                            </button>
+                            <button type="submit"
+                                    name="decision"
+                                    value="approve"
+                                    class="py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-sm shadow-lg shadow-emerald-500/20 transition cursor-pointer">
+                                Approve (+15 XP)
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            @endforeach
+        </div>
+    @endif
+</div>
+@endsection
