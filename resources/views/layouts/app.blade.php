@@ -22,7 +22,7 @@
 <body class="min-h-screen bg-slate-950 text-slate-50 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
     <div class="min-h-screen flex flex-col">
         <!-- Top RPG Navigation Bar -->
-        <nav x-data="{ mobileOpen: false }" class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
+        <nav x-data="{ mobileOpen: false }" class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 print:hidden">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-16 gap-4">
                     <!-- Brand -->
@@ -207,7 +207,7 @@
         </main>
 
         <!-- Footer -->
-        <footer class="border-t border-slate-900 py-6 text-center text-xs text-slate-500">
+        <footer class="border-t border-slate-900 py-6 text-center text-xs text-slate-500 print:hidden">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 Habitree &mdash; Gamified Life-Skill RPG &bull; Bangun kebiasaan nyata, naik level bersama komunitas.
             </div>

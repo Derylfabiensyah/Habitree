@@ -62,17 +62,27 @@
                         default => 'text-cyan-400',
                     };
                 @endphp
-                <div class="rounded-2xl border p-5 {{ $accentBorder }} flex items-center justify-between gap-4">
-                    <div>
-                        <div class="text-xs font-bold uppercase tracking-wider {{ $accentText }}">{{ $tree->class_name }} Badge</div>
-                        <div class="font-display font-bold text-base text-slate-100 mt-0.5">{{ $tree->title }}</div>
-                        <div class="text-xs mt-2 {{ $isMastered ? 'text-emerald-400 font-semibold' : 'text-slate-400' }}">
-                            {{ $isMastered ? '✓ Badge Terbuka (7/7 Tamat)' : "Progres: {$done} / {$totalNodes} Node" }}
+                <div class="rounded-2xl border p-5 {{ $accentBorder }} flex flex-col justify-between gap-4">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <div class="text-xs font-bold uppercase tracking-wider {{ $accentText }}">{{ $tree->class_name }} Badge</div>
+                            <div class="font-display font-bold text-base text-slate-100 mt-0.5">{{ $tree->title }}</div>
+                            <div class="text-xs mt-2 {{ $isMastered ? 'text-emerald-400 font-semibold' : 'text-slate-400' }}">
+                                {{ $isMastered ? '✓ Badge Terbuka (7/7 Tamat)' : "Progres: {$done} / {$totalNodes} Node" }}
+                            </div>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl flex items-center justify-center border shrink-0 {{ $isMastered ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300' : 'bg-slate-950 border-slate-800 text-slate-600' }}">
+                            <i data-lucide="{{ $isMastered ? 'award' : 'lock' }}" class="w-6 h-6"></i>
                         </div>
                     </div>
-                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center border {{ $isMastered ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300' : 'bg-slate-950 border-slate-800 text-slate-600' }}">
-                        <i data-lucide="{{ $isMastered ? 'award' : 'lock' }}" class="w-6 h-6"></i>
-                    </div>
+
+                    @if($isMastered)
+                        <a href="{{ route('profile.certificate', $tree->slug) }}"
+                           class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-emerald-400/50 text-emerald-300 font-display font-bold text-xs transition">
+                            <i data-lucide="scroll-text" class="w-4 h-4"></i>
+                            <span>Lihat Sertifikat</span>
+                        </a>
+                    @endif
                 </div>
             @endforeach
         </div>

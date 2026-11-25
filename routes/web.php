@@ -33,6 +33,7 @@ Route::middleware('auth')->group(function () {
 
     // RPG Profile, Badges, Quest Log & Leaderboard + Breeze Account Settings
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile.rpg');
+    Route::get('/profile/certificates/{skillTree:slug}', [ProfileController::class, 'certificate'])->name('profile.certificate');
     Route::get('/profile/settings', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');

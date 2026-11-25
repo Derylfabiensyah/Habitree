@@ -293,4 +293,43 @@ class HabitreeMvpTest extends TestCase
         $this->post('/logout')->assertRedirect('/');
         $this->get('/logout')->assertRedirect('/');
     }
+
+    public function test_mastered_skill_tree_displays_celebration_banner_and_certificate_access(): void
+    {
+        $this->seed(LifeSkillSeeder::class);
+
+        $bossReady = User::where('email', 'bossready@habitree.test')->firstOrFail();
+        $mentor1 = User::where('email', 'mentor1@habitree.test')->firstOrFail();
+
+        // Boss Challenger (baru 6/7) belum melihat banner tamat dan ditolak 403 di sertifikat
+        $this->actingAs($bossReady)
+            ->get(route('skill-trees.show', 'literasi-keuangan'))
+            ->assertOk()
+            ->assertDontSee('Skill Tree Mastered (7/7)');
+
+        $this->actingAs($bossReady)
+            ->get(route('profile.certificate', 'literasi-keuangan'))
+            ->assertForbidden();
+
+        // Mentor 1 (7/7 tamat) melihat banner perayaan, tombol sertifikat di profil, dan halaman sertifikat 200
+        $this->actingAs($mentor1)
+            ->get(route('skill-trees.show', 'literasi-keuangan'))
+            ->assertOk()
+            ->assertSee('Skill Tree Mastered (7/7)')
+            ->assertSee('Rayakan Pencapaian')
+            ->assertSee('Lihat Sertifikat');
+
+        $this->actingAs($mentor1)
+            ->get(route('profile.rpg'))
+            ->assertOk()
+            ->assertSee('Lihat Sertifikat');
+
+        $this->actingAs($mentor1)
+            ->get(route('profile.certificate', 'literasi-keuangan'))
+            ->assertOk()
+            ->assertSee($mentor1->name)
+            ->assertSee('The Strategist')
+            ->assertSee('Blueprint 1 Tahun')
+            ->assertSee('Cetak / Simpan PDF');
+    }
 }

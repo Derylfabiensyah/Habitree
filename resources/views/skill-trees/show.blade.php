@@ -98,8 +98,51 @@
      x-data="{
         nodes: @js($nodePayloads),
         selectedNode: null,
+        showCelebrationModal: false,
+        isTreeMastered: @js($isTreeMastered),
+        celebrationStorageKey: 'habitree_celebrated_{{ auth()->id() }}_{{ $activeTree->slug }}',
         imagePreview: null,
         imageName: '',
+        init() {
+            if (this.isTreeMastered && !localStorage.getItem(this.celebrationStorageKey)) {
+                localStorage.setItem(this.celebrationStorageKey, '1');
+                this.celebrate();
+            }
+        },
+        celebrate() {
+            this.showCelebrationModal = true;
+            const fire = () => {
+                if (!window.confetti) return;
+                window.confetti({
+                    particleCount: 120,
+                    spread: 85,
+                    origin: { y: 0.55 },
+                    colors: ['#22D3EE', '#FBBF24', '#34D399']
+                });
+                setTimeout(() => {
+                    window.confetti({
+                        particleCount: 70,
+                        angle: 60,
+                        spread: 65,
+                        origin: { x: 0.1, y: 0.65 },
+                        colors: ['#22D3EE', '#FBBF24', '#34D399']
+                    });
+                    window.confetti({
+                        particleCount: 70,
+                        angle: 120,
+                        spread: 65,
+                        origin: { x: 0.9, y: 0.65 },
+                        colors: ['#22D3EE', '#FBBF24', '#34D399']
+                    });
+                }, 250);
+            };
+
+            if (window.confetti) {
+                fire();
+            } else {
+                window.addEventListener('load', fire, { once: true });
+            }
+        },
         openNode(nodeId) {
             this.selectedNode = this.nodes[nodeId] || null;
             this.imagePreview = null;
@@ -107,6 +150,7 @@
         },
         closeModal() {
             this.selectedNode = null;
+            this.showCelebrationModal = false;
             this.imagePreview = null;
             this.imageName = '';
         },
@@ -131,7 +175,61 @@
             if (input) input.value = '';
         }
      }"
+     x-init="init()"
      @keydown.escape.window="closeModal()">
+
+    @if($isTreeMastered)
+        <!-- Skill Tree Mastered (7/7) Celebration Banner -->
+        <div class="relative overflow-hidden bg-gradient-to-r from-emerald-950/90 via-slate-900 to-cyan-950/80 border-2 border-emerald-400/70 rounded-2xl p-5 sm:p-6 shadow-xl shadow-emerald-500/15">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-400/20 border border-emerald-400/50 flex items-center justify-center shrink-0 text-emerald-300">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-400/40 text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+                            <span>Skill Tree Mastered (7/7)</span>
+                        </div>
+                        <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-50 mt-1.5">
+                            Selamat! Kamu Menaklukkan {{ $activeTree->title }}
+                        </h2>
+                        <p class="text-sm text-slate-300 mt-1">
+                            Node 7 (Boss Quest) telah disetujui. Lencana <strong class="text-emerald-300">Master {{ $activeTree->class_name }}</strong> &amp; Sertifikat Digital resmi terbuka di profilmu!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <button type="button"
+                            @click="celebrate()"
+                            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-display font-bold text-xs shadow-lg shadow-amber-500/20 transition cursor-pointer">
+                        <i data-lucide="party-popper" class="w-4 h-4"></i>
+                        <span>Rayakan Pencapaian</span>
+                    </button>
+
+                    <a href="{{ route('profile.certificate', $activeTree->slug) }}"
+                       class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-display font-bold text-xs shadow-lg shadow-emerald-500/20 transition">
+                        <i data-lucide="scroll-text" class="w-4 h-4"></i>
+                        <span>Lihat Sertifikat</span>
+                    </a>
+
+                    <a href="{{ route('profile.rpg') }}"
+                       class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-100 font-semibold text-xs transition">
+                        <i data-lucide="trophy" class="w-4 h-4 text-amber-400"></i>
+                        <span>Lihat Badge di Profil</span>
+                    </a>
+
+                    @if($nextIncompleteTree)
+                        <a href="{{ route('skill-trees.show', $nextIncompleteTree->slug) }}"
+                           class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-cyan-400/15 hover:bg-cyan-400/25 border border-cyan-400/50 text-cyan-300 font-display font-bold text-xs transition">
+                            <span>Lanjut: {{ $nextIncompleteTree->title }}</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    @endif
+                </div>
+            </div>
+        </div>
+    @endif
 
     <!-- Topic Switcher Tabs (3 Skill Trees) -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -491,5 +589,58 @@
             </template>
         </div>
     </div>
+
+    <!-- Alpine.js Skill Tree Mastery Celebration Modal -->
+    @if($isTreeMastered)
+        <div x-show="showCelebrationModal"
+             x-transition.opacity.duration.200ms
+             style="display: none;"
+             class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm">
+            <div @click.outside="showCelebrationModal = false"
+                 class="w-full max-w-lg bg-slate-900 border-2 border-emerald-400/70 rounded-2xl p-6 sm:p-8 shadow-2xl shadow-emerald-500/20 text-center space-y-5">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 via-emerald-400 to-cyan-400 text-slate-950 flex items-center justify-center shadow-lg shadow-emerald-500/30">
+                    <i data-lucide="trophy" class="w-8 h-8"></i>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/40 text-xs font-bold uppercase tracking-wider text-emerald-300">
+                        Skill Tree Mastered (7/7)
+                    </div>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-50">
+                        Boss Quest Ditaklukkan!
+                    </h2>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Kamu telah menyelesaikan seluruh 7 misi pada <strong class="text-slate-50">{{ $activeTree->title }}</strong> dan membuka gelar <strong class="{{ $accentText }}">Master {{ $activeTree->class_name }}</strong>.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <a href="{{ route('profile.certificate', $activeTree->slug) }}"
+                       class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-display font-bold text-sm shadow-lg shadow-emerald-500/25 hover:opacity-95 transition">
+                        <span>Buka Sertifikat Digital</span>
+                    </a>
+                    <a href="{{ route('profile.rpg') }}"
+                       class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-100 font-semibold text-sm transition">
+                        <span>Lihat Badge Profil</span>
+                    </a>
+                </div>
+
+                @if($nextIncompleteTree)
+                    <div class="pt-2 border-t border-slate-800">
+                        <a href="{{ route('skill-trees.show', $nextIncompleteTree->slug) }}"
+                           class="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition">
+                            <span>Lanjutkan ke Skill Tree berikutnya: {{ $nextIncompleteTree->title }} &rarr;</span>
+                        </a>
+                    </div>
+                @endif
+
+                <button type="button"
+                        @click="showCelebrationModal = false"
+                        class="text-xs text-slate-500 hover:text-slate-300 cursor-pointer">
+                    Tutup Jendela Ini
+                </button>
+            </div>
+        </div>
+    @endif
 </div>
 @endsection
