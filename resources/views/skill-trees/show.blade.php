@@ -505,7 +505,12 @@
 
                     <!-- Submission Form (UNLOCKED or REJECTED) -->
                     <template x-if="selectedNode.user_status === 'UNLOCKED' || selectedNode.user_status === 'REJECTED'">
-                        <form method="POST" :action="selectedNode.submit_url" enctype="multipart/form-data" class="space-y-4 pt-2 border-t border-slate-800">
+                        <form method="POST"
+                              :action="selectedNode.submit_url"
+                              enctype="multipart/form-data"
+                              x-data="{ submitting: false }"
+                              @submit="if (submitting) { $event.preventDefault(); return; } submitting = true;"
+                              class="space-y-4 pt-2 border-t border-slate-800">
                             @csrf
                             <div>
                                 <label class="block text-sm font-semibold text-slate-200 mb-1.5">
@@ -540,8 +545,9 @@
                             </div>
 
                             <button type="submit"
-                                    class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:opacity-95 text-slate-950 font-display font-bold text-sm shadow-lg shadow-cyan-500/20 transition cursor-pointer">
-                                <span x-text="selectedNode.user_status === 'REJECTED' ? 'Kirim Ulang Bukti Quest' : 'Kirim Bukti ke Guild Hall'"></span>
+                                    :disabled="submitting"
+                                    class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:opacity-95 text-slate-950 font-display font-bold text-sm shadow-lg shadow-cyan-500/20 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                                <span x-text="submitting ? 'Mengirim Bukti...' : (selectedNode.user_status === 'REJECTED' ? 'Kirim Ulang Bukti Quest' : 'Kirim Bukti ke Guild Hall')"></span>
                             </button>
                         </form>
                     </template>

@@ -134,8 +134,13 @@
                     </div>
 
                     <!-- Review Form -->
-                    <form method="POST" action="{{ route('reviews.store', $submission->id) }}" class="space-y-3 pt-4 border-t border-slate-800">
+                    <form method="POST"
+                          action="{{ route('reviews.store', $submission->id) }}"
+                          x-data="{ submitting: false, chosenDecision: '' }"
+                          @submit="if (submitting) { $event.preventDefault(); return; } submitting = true;"
+                          class="space-y-3 pt-4 border-t border-slate-800">
                         @csrf
+                        <input type="hidden" name="decision" :value="chosenDecision">
                         <div>
                             <label for="feedback-{{ $submission->id }}" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
                                 Feedback Wajib untuk Adventurer
@@ -151,16 +156,16 @@
 
                         <div class="grid grid-cols-2 gap-3">
                             <button type="submit"
-                                    name="decision"
-                                    value="reject"
-                                    class="py-2.5 px-4 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/40 text-red-300 font-display font-bold text-sm transition cursor-pointer">
-                                Reject (+15 XP)
+                                    @click="chosenDecision = 'reject'"
+                                    :disabled="submitting"
+                                    class="py-2.5 px-4 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/40 text-red-300 font-display font-bold text-sm transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                                <span x-text="submitting && chosenDecision === 'reject' ? 'Mengirim...' : 'Reject (+15 XP)'"></span>
                             </button>
                             <button type="submit"
-                                    name="decision"
-                                    value="approve"
-                                    class="py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-sm shadow-lg shadow-emerald-500/20 transition cursor-pointer">
-                                Approve (+15 XP)
+                                    @click="chosenDecision = 'approve'"
+                                    :disabled="submitting"
+                                    class="py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-sm shadow-lg shadow-emerald-500/20 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                                <span x-text="submitting && chosenDecision === 'approve' ? 'Mengirim...' : 'Approve (+15 XP)'"></span>
                             </button>
                         </div>
                     </form>
