@@ -262,4 +262,17 @@ class HabitreeMvpTest extends TestCase
 
         $this->assertSame(2, Submission::where('user_id', $pemula->id)->where('node_id', $node1->id)->count());
     }
+
+    public function test_logout_handles_double_post_and_get_cleanly(): void
+    {
+        $user = User::factory()->create();
+
+        // Logout pertama berhasil dan mengarah ke '/'
+        $this->actingAs($user)->post('/logout')->assertRedirect('/');
+        $this->assertGuest();
+
+        // Logout kedua saat sudah guest tidak memicu 405 atau loop ke /login
+        $this->post('/logout')->assertRedirect('/');
+        $this->get('/logout')->assertRedirect('/');
+    }
 }

@@ -86,12 +86,17 @@
                                 <span class="font-display text-xs text-slate-300 font-semibold whitespace-nowrap">{{ number_format($xp) }} XP</span>
                             </a>
 
-                            <form method="POST" action="{{ route('logout') }}">
+                            <form method="POST"
+                                  action="{{ route('logout') }}"
+                                  x-data="{ loggingOut: false }"
+                                  @submit="loggingOut = true">
                                 @csrf
                                 <button type="submit"
-                                        class="p-2 rounded-xl text-slate-400 hover:text-red-400 hover:bg-slate-900 border border-transparent hover:border-slate-800 transition"
+                                        :disabled="loggingOut"
+                                        class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-red-400 hover:bg-slate-900 border border-slate-800 hover:border-red-500/30 transition cursor-pointer disabled:opacity-50"
                                         title="Keluar">
                                     <i data-lucide="log-out" class="w-4 h-4"></i>
+                                    <span x-text="loggingOut ? 'Keluar...' : 'Keluar'"></span>
                                 </button>
                             </form>
                         </div>
@@ -147,11 +152,17 @@
                 </div>
 
                 @auth
-                    <form method="POST" action="{{ route('logout') }}" class="pt-2 border-t border-slate-800">
+                    <form method="POST"
+                          action="{{ route('logout') }}"
+                          x-data="{ loggingOut: false }"
+                          @submit="loggingOut = true"
+                          class="pt-2 border-t border-slate-800">
                         @csrf
-                        <button type="submit" class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-red-400 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 transition">
+                        <button type="submit"
+                                :disabled="loggingOut"
+                                class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-sm font-medium text-red-400 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 transition cursor-pointer disabled:opacity-50">
                             <i data-lucide="log-out" class="w-4 h-4"></i>
-                            <span>Keluar</span>
+                            <span x-text="loggingOut ? 'Keluar...' : 'Keluar'"></span>
                         </button>
                     </form>
                 @endauth
