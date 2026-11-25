@@ -3,6 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\SkillTree;
+use App\Models\Submission;
+use App\Models\User;
+use App\Services\GamificationService;
+use App\Services\SkillTreeService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -11,6 +16,51 @@ use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
+    /**
+     * Tampilkan Character Sheet RPG, 3 Badge Slot, Quest Log, dan Leaderboard Top 10 XP.
+     */
+    public function show(
+        Request $request,
+        SkillTreeService $skillTreeService,
+        GamificationService $gamification
+    ): View {
+        $user = $request->user();
+
+        $skillTrees = SkillTree::query()
+            ->withCount('nodes')
+            ->orderBy('id')
+            ->get();
+
+        $treeProgress = $skillTreeService->getTreeProgressCounts($user);
+        $completedSlugs = $skillTreeService->getCompletedTreeSlugs($user);
+
+        // Eager load node, skillTree, dan peerReviews untuk Quest Log bebas N+1
+        $questLogs = Submission::query()
+            ->where('user_id', $user->id)
+            ->with(['node.skillTree', 'peerReviews.reviewer'])
+            ->latest()
+            ->get();
+
+        // Leaderboard Top 10 Adventurer berdasarkan XP tertinggi
+        $leaderboard = User::query()
+            ->orderByDesc('xp')
+            ->orderByDesc('level')
+            ->orderBy('id')
+            ->limit(10)
+            ->get();
+
+        return view('profile.rpg', [
+            'user' => $user,
+            'xpProgress' => $gamification->getXpProgress((int) $user->xp),
+            'skillTrees' => $skillTrees,
+            'treeProgress' => $treeProgress,
+            'completedSlugs' => $completedSlugs,
+            'questLogs' => $questLogs,
+            'leaderboard' => $leaderboard,
+            'reviewsGivenCount' => $user->peerReviews()->count(),
+        ]);
+    }
+
     /**
      * Display the user's profile form.
      */
@@ -34,7 +84,7 @@ class ProfileController extends Controller
 
         $request->user()->save();
 
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        return Redirect::route('profile.rpg')->with('status', 'profile-updated');
     }
 
     /**
