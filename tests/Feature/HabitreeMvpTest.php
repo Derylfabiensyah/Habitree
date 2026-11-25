@@ -32,11 +32,18 @@ class HabitreeMvpTest extends TestCase
         $this->assertEquals([4, 5, 6], $node7->prerequisites()->pluck('node_number')->sort()->values()->all());
 
         $pemula = User::where('email', 'pemula@habitree.test')->firstOrFail();
+        $sedang = User::where('email', 'sedang@habitree.test')->firstOrFail();
         $senior = User::where('email', 'senior@habitree.test')->firstOrFail();
 
         $this->assertSame(0, $pemula->xp);
         $this->assertSame(1, $pemula->level);
         $this->assertFalse($pemula->has_completed_quiz);
+
+        $this->assertSame(750, $sedang->xp);
+        $this->assertSame(3, $sedang->level);
+        $this->assertSame('The Vitality', $sedang->primary_class);
+        $this->assertTrue($sedang->has_completed_quiz);
+        $this->assertSame(6, $sedang->submissions()->where('status', Submission::STATUS_APPROVED)->count());
 
         $this->assertSame(1200, $senior->xp);
         $this->assertSame(4, $senior->level);

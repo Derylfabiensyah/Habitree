@@ -57,12 +57,18 @@
         <!-- Quick Demo Helper -->
         <div class="mt-5 pt-5 border-t border-slate-800">
             <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Akun Demo Siap Pakai (Password: password)</p>
-            <div class="grid grid-cols-2 gap-2">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <button type="button"
                         @click="email = 'pemula@habitree.test'; password = 'password'"
                         class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-cyan-400/60 text-left transition cursor-pointer">
                     <div class="text-xs font-bold text-cyan-400">Akun Pemula</div>
                     <div class="text-[11px] text-slate-400 truncate">pemula@habitree.test</div>
+                </button>
+                <button type="button"
+                        @click="email = 'sedang@habitree.test'; password = 'password'"
+                        class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-emerald-400/60 text-left transition cursor-pointer">
+                    <div class="text-xs font-bold text-emerald-400">Akun Menengah</div>
+                    <div class="text-[11px] text-slate-400 truncate">sedang@habitree.test</div>
                 </button>
                 <button type="button"
                         @click="email = 'senior@habitree.test'; password = 'password'"

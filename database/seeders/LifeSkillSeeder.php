@@ -269,5 +269,37 @@ class LifeSkillSeeder extends Seeder
                 );
             }
         }
+
+        // Demo Account 3: Menengah / Sedang (Level 3, 750 XP, lulus Node 1-2 di semua Skill Tree)
+        $sedang = User::updateOrCreate(
+            ['email' => 'sedang@habitree.test'],
+            [
+                'name' => 'Explorer Menengah',
+                'password' => Hash::make('password'),
+                'email_verified_at' => now(),
+                'xp' => 750,
+                'level' => 3, // floor(sqrt(750 / 100)) + 1 = 3
+                'primary_class' => 'The Vitality',
+                'has_completed_quiz' => true,
+            ]
+        );
+
+        foreach ($seededNodesByTree as $slug => $nodesByNumber) {
+            foreach ([1, 2] as $completedNum) {
+                $node = $nodesByNumber[$completedNum];
+
+                Submission::firstOrCreate(
+                    [
+                        'user_id' => $sedang->id,
+                        'node_id' => $node->id,
+                        'status' => Submission::STATUS_APPROVED,
+                    ],
+                    [
+                        'proof_text' => "Bukti praktik terselesaikan untuk {$node->title} ({$slug}) oleh Explorer Menengah.",
+                        'proof_image_path' => null,
+                    ]
+                );
+            }
+        }
     }
 }
