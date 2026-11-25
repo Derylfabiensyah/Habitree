@@ -329,7 +329,7 @@ class HabitreeMvpTest extends TestCase
             ->assertOk()
             ->assertSee($mentor1->name)
             ->assertSee('The Strategist')
-            ->assertSee('Blueprint 1 Tahun')
+            ->assertSee('Rencana Finansial 1 Tahun')
             ->assertSee('Cetak / Simpan PDF');
     }
 }

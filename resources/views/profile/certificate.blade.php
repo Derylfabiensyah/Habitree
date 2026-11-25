@@ -99,7 +99,7 @@
                     {{ $user->name }}
                 </h1>
                 <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
-                    Telah menaklukkan seluruh <strong class="text-slate-50">7 Quest Praktik Nyata</strong> termasuk <strong class="{{ $accentText }}">Boss Quest</strong> serta lolos validasi komunitas (<em>Peer-Review</em>) pada jalur:
+                    Telah menaklukkan seluruh <strong class="text-slate-50">7 Tantangan Praktik Nyata</strong> termasuk <strong class="{{ $accentText }}">Capstone Quest</strong> serta lolos validasi komunitas (<em>Peer-Review</em>) pada jalur:
                 </p>
                 <div class="pt-1">
                     <span class="font-display font-bold text-2xl sm:text-3xl {{ $accentText }}">
@@ -123,7 +123,7 @@
                                 <span class="text-sm font-medium text-slate-100 truncate">
                                     {{ $node->title }}
                                     @if($node->node_number === 7)
-                                        <span class="ml-1.5 text-[10px] font-bold uppercase tracking-wider text-amber-400">(Boss Quest)</span>
+                                        <span class="ml-1.5 text-[10px] font-bold uppercase tracking-wider text-amber-400">(Capstone)</span>
                                     @endif
                                 </span>
                             </div>

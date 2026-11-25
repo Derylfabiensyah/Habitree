@@ -79,7 +79,7 @@
                 <button type="button"
                         @click="email = 'bossready@habitree.test'; password = 'password'"
                         class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-rose-400/60 text-left transition cursor-pointer">
-                    <div class="text-xs font-bold text-rose-400">Siap Boss (Node 7)</div>
+                    <div class="text-xs font-bold text-rose-400">Siap Capstone (Node 7)</div>
                     <div class="text-[11px] text-slate-400 truncate">bossready@habitree.test</div>
                 </button>
                 <button type="button"

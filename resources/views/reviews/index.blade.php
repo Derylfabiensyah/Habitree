@@ -11,9 +11,9 @@
                 <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
                 <span>Guild Hall &bull; Validasi Komunitas</span>
             </div>
-            <h1 class="font-display font-bold text-2xl sm:text-3xl text-slate-50">Bantu Review Quest Adventurer Lain</h1>
+            <h1 class="font-display font-bold text-2xl sm:text-3xl text-slate-50">Validasi Bukti Praktik Komunitas</h1>
             <p class="text-sm text-slate-400 mt-1 max-w-2xl">
-                Antrean cerdas ini hanya menampilkan bukti quest dari node yang sudah kamu selesaikan sendiri. Setiap review memberimu <strong class="text-amber-400">+15 XP</strong>, dan 2 Approve meluluskan quest temanmu!
+                Tinjau bukti praktik nyata dari sesama peserta secara objektif dan konstruktif. Kamu hanya menilai tantangan yang sudah kamu kuasai sendiri—setiap review tervalidasi memberimu <strong class="text-amber-400">+15 XP</strong>, dan konsensus 2 Approve meluluskan progres mereka.
             </p>
         </div>
 

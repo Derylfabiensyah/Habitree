@@ -76,7 +76,7 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-10">
                 <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-50">Pilih 3 Jalur Skill Tree</h2>
-                <p class="text-sm text-slate-400 mt-2">Setiap jalur memiliki 7 node misi bercabang dari fondasi hingga Boss Quest.</p>
+                <p class="text-sm text-slate-400 mt-2">Setiap jalur memiliki 7 node tantangan aplikatif dari fondasi hingga Capstone.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">

@@ -194,7 +194,7 @@
                             Selamat! Kamu Menaklukkan {{ $activeTree->title }}
                         </h2>
                         <p class="text-sm text-slate-300 mt-1">
-                            Node 7 (Boss Quest) telah disetujui. Lencana <strong class="text-emerald-300">Master {{ $activeTree->class_name }}</strong> &amp; Sertifikat Digital resmi terbuka di profilmu!
+                            Node 7 (Capstone) telah disetujui. Lencana <strong class="text-emerald-300">Master {{ $activeTree->class_name }}</strong> &amp; Sertifikat Digital resmi terbuka di profilmu!
                         </p>
                     </div>
                 </div>
@@ -276,6 +276,9 @@
             </div>
             <h1 class="font-display font-bold text-2xl sm:text-3xl text-slate-50 mt-2">{{ $activeTree->title }}</h1>
             <p class="text-sm text-slate-400 mt-1 max-w-2xl">{{ $activeTree->description }}</p>
+            <p class="text-xs text-slate-500 mt-2">
+                Selesaikan setiap node secara berurutan hingga <span class="text-slate-300 font-semibold">Node 7 (Capstone)</span> untuk menguasai skill praktis dan membuka sertifikat digital.
+            </p>
         </div>
 
         <!-- Status Legend -->
@@ -341,7 +344,7 @@
                         class="absolute {{ $isBoss ? 'w-64 p-4' : 'w-52 p-3.5' }} rounded-2xl transition text-left z-10 {{ $cardClass }}">
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                         <span class="font-display text-[11px] font-bold uppercase tracking-wider opacity-80">
-                            {{ $isBoss ? 'Boss Node 7' : 'Node ' . $node->node_number }}
+                            {{ $isBoss ? 'Capstone • Node 7' : 'Node ' . $node->node_number }}
                         </span>
 
                         @if($node->user_status === 'LOCKED')
@@ -401,7 +404,7 @@
                     class="w-full rounded-2xl p-4 text-left transition {{ $cardClass }}">
                 <div class="flex items-center justify-between gap-2">
                     <span class="font-display text-xs font-bold uppercase tracking-wider">
-                        {{ $isBoss ? 'Boss Quest • Node 7' : 'Node ' . $node->node_number }}
+                        {{ $isBoss ? 'Capstone • Node 7' : 'Node ' . $node->node_number }}
                     </span>
                     <span class="font-display text-xs font-bold text-amber-400">+{{ $node->xp_reward }} XP</span>
                 </div>
@@ -434,7 +437,7 @@
                         <div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="px-2.5 py-0.5 rounded-full bg-slate-950 border border-slate-800 font-display text-xs font-bold text-slate-300"
-                                      x-text="selectedNode.node_number === 7 ? 'BOSS QUEST • NODE 7' : 'NODE ' + selectedNode.node_number"></span>
+                                      x-text="selectedNode.node_number === 7 ? 'CAPSTONE • NODE 7' : 'NODE ' + selectedNode.node_number"></span>
                                 <span class="px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/30 font-display text-xs font-bold text-amber-400"
                                       x-text="'+' + selectedNode.xp_reward + ' XP'"></span>
                                 <span class="px-2.5 py-0.5 rounded-full text-xs font-bold"
@@ -613,7 +616,7 @@
                         Skill Tree Mastered (7/7)
                     </div>
                     <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-50">
-                        Boss Quest Ditaklukkan!
+                        Capstone Quest Ditaklukkan!
                     </h2>
                     <p class="text-sm text-slate-300 leading-relaxed">
                         Kamu telah menyelesaikan seluruh 7 misi pada <strong class="text-slate-50">{{ $activeTree->title }}</strong> dan membuka gelar <strong class="{{ $accentText }}">Master {{ $activeTree->class_name }}</strong>.

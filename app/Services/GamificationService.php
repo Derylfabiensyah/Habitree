@@ -167,11 +167,11 @@ class GamificationService
             ],
             [
                 'id' => 'q5',
-                'question' => 'Jika kamu berhasil menyelesaikan misi besar (Boss Quest), hadiah kepuasan apa yang paling berarti?',
+                'question' => 'Jika kamu berhasil menyelesaikan tantangan puncak (Capstone), pencapaian mana yang paling berdampak untuk hidupmu saat ini?',
                 'options' => [
                     [
                         'key' => 'a',
-                        'label' => 'Punya Financial Blueprint 1 Tahun dan tabungan darurat yang aman',
+                        'label' => 'Punya Rencana Finansial 1 Tahun dan dana darurat yang aman',
                         'weights' => ['The Strategist' => 3, 'The Vitality' => 0, 'The Guardian' => 0],
                     ],
                     [
