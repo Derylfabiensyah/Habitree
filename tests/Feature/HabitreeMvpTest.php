@@ -56,6 +56,17 @@ class HabitreeMvpTest extends TestCase
         $this->assertSame('The Guardian', $bossReady->primary_class);
         $this->assertTrue($bossReady->has_completed_quiz);
         $this->assertSame(18, $bossReady->submissions()->where('status', Submission::STATUS_APPROVED)->count());
+
+        $mentor1 = User::where('email', 'mentor1@habitree.test')->firstOrFail();
+        $mentor2 = User::where('email', 'mentor2@habitree.test')->firstOrFail();
+
+        $this->assertSame(4050, $mentor1->xp);
+        $this->assertSame(7, $mentor1->level);
+        $this->assertSame(21, $mentor1->submissions()->where('status', Submission::STATUS_APPROVED)->count());
+
+        $this->assertSame(4050, $mentor2->xp);
+        $this->assertSame(7, $mentor2->level);
+        $this->assertSame(21, $mentor2->submissions()->where('status', Submission::STATUS_APPROVED)->count());
     }
 
     public function test_public_and_authenticated_mvp_pages_render_without_errors(): void

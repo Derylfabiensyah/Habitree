@@ -333,5 +333,52 @@ class LifeSkillSeeder extends Seeder
                 );
             }
         }
+
+        // Demo Account 5 & 6: Mentor Alpha & Mentor Beta (Level 7, 4050 XP, tamat Node 1-7 di semua Skill Tree)
+        $mentors = [
+            [
+                'email' => 'mentor1@habitree.test',
+                'name' => 'Mentor Alpha',
+                'primary_class' => 'The Strategist',
+            ],
+            [
+                'email' => 'mentor2@habitree.test',
+                'name' => 'Mentor Beta',
+                'primary_class' => 'The Vitality',
+            ],
+        ];
+
+        foreach ($mentors as $mentorData) {
+            $mentor = User::updateOrCreate(
+                ['email' => $mentorData['email']],
+                [
+                    'name' => $mentorData['name'],
+                    'password' => Hash::make('password'),
+                    'email_verified_at' => now(),
+                    'xp' => 4050,
+                    'level' => 7, // floor(sqrt(4050 / 100)) + 1 = 7
+                    'primary_class' => $mentorData['primary_class'],
+                    'has_completed_quiz' => true,
+                ]
+            );
+
+            foreach ($seededNodesByTree as $slug => $nodesByNumber) {
+                foreach ([1, 2, 3, 4, 5, 6, 7] as $completedNum) {
+                    $node = $nodesByNumber[$completedNum];
+
+                    Submission::firstOrCreate(
+                        [
+                            'user_id' => $mentor->id,
+                            'node_id' => $node->id,
+                            'status' => Submission::STATUS_APPROVED,
+                        ],
+                        [
+                            'proof_text' => "Bukti praktik terselesaikan untuk {$node->title} ({$slug}) oleh {$mentorData['name']}.",
+                            'proof_image_path' => null,
+                        ]
+                    );
+                }
+            }
+        }
     }
 }

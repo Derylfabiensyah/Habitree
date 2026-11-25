@@ -82,6 +82,18 @@
                     <div class="text-xs font-bold text-rose-400">Siap Boss (Node 7)</div>
                     <div class="text-[11px] text-slate-400 truncate">bossready@habitree.test</div>
                 </button>
+                <button type="button"
+                        @click="email = 'mentor1@habitree.test'; password = 'password'"
+                        class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-violet-400/60 text-left transition cursor-pointer">
+                    <div class="text-xs font-bold text-violet-400">Mentor 1 (Tamat 7/7)</div>
+                    <div class="text-[11px] text-slate-400 truncate">mentor1@habitree.test</div>
+                </button>
+                <button type="button"
+                        @click="email = 'mentor2@habitree.test'; password = 'password'"
+                        class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-violet-400/60 text-left transition cursor-pointer">
+                    <div class="text-xs font-bold text-violet-400">Mentor 2 (Tamat 7/7)</div>
+                    <div class="text-[11px] text-slate-400 truncate">mentor2@habitree.test</div>
+                </button>
             </div>
         </div>
     </form>
