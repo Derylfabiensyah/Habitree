@@ -57,7 +57,7 @@
         <!-- Quick Demo Helper -->
         <div class="mt-5 pt-5 border-t border-slate-800">
             <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Akun Demo Siap Pakai (Password: password)</p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <button type="button"
                         @click="email = 'pemula@habitree.test'; password = 'password'"
                         class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-cyan-400/60 text-left transition cursor-pointer">
@@ -75,6 +75,12 @@
                         class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-400/60 text-left transition cursor-pointer">
                     <div class="text-xs font-bold text-amber-400">Akun Senior</div>
                     <div class="text-[11px] text-slate-400 truncate">senior@habitree.test</div>
+                </button>
+                <button type="button"
+                        @click="email = 'bossready@habitree.test'; password = 'password'"
+                        class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-rose-400/60 text-left transition cursor-pointer">
+                    <div class="text-xs font-bold text-rose-400">Siap Boss (Node 7)</div>
+                    <div class="text-[11px] text-slate-400 truncate">bossready@habitree.test</div>
                 </button>
             </div>
         </div>

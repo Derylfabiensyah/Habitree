@@ -301,5 +301,37 @@ class LifeSkillSeeder extends Seeder
                 );
             }
         }
+
+        // Demo Account 4: Boss Challenger (Level 6, 3000 XP, lulus Node 1-6 di semua Skill Tree, tinggal Boss Node 7)
+        $bossReady = User::updateOrCreate(
+            ['email' => 'bossready@habitree.test'],
+            [
+                'name' => 'Boss Challenger',
+                'password' => Hash::make('password'),
+                'email_verified_at' => now(),
+                'xp' => 3000,
+                'level' => 6, // floor(sqrt(3000 / 100)) + 1 = 6
+                'primary_class' => 'The Guardian',
+                'has_completed_quiz' => true,
+            ]
+        );
+
+        foreach ($seededNodesByTree as $slug => $nodesByNumber) {
+            foreach ([1, 2, 3, 4, 5, 6] as $completedNum) {
+                $node = $nodesByNumber[$completedNum];
+
+                Submission::firstOrCreate(
+                    [
+                        'user_id' => $bossReady->id,
+                        'node_id' => $node->id,
+                        'status' => Submission::STATUS_APPROVED,
+                    ],
+                    [
+                        'proof_text' => "Bukti praktik terselesaikan untuk {$node->title} ({$slug}) oleh Boss Challenger.",
+                        'proof_image_path' => null,
+                    ]
+                );
+            }
+        }
     }
 }

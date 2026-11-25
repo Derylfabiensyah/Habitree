@@ -34,6 +34,7 @@ class HabitreeMvpTest extends TestCase
         $pemula = User::where('email', 'pemula@habitree.test')->firstOrFail();
         $sedang = User::where('email', 'sedang@habitree.test')->firstOrFail();
         $senior = User::where('email', 'senior@habitree.test')->firstOrFail();
+        $bossReady = User::where('email', 'bossready@habitree.test')->firstOrFail();
 
         $this->assertSame(0, $pemula->xp);
         $this->assertSame(1, $pemula->level);
@@ -49,6 +50,12 @@ class HabitreeMvpTest extends TestCase
         $this->assertSame(4, $senior->level);
         $this->assertTrue($senior->has_completed_quiz);
         $this->assertSame(9, $senior->submissions()->where('status', Submission::STATUS_APPROVED)->count());
+
+        $this->assertSame(3000, $bossReady->xp);
+        $this->assertSame(6, $bossReady->level);
+        $this->assertSame('The Guardian', $bossReady->primary_class);
+        $this->assertTrue($bossReady->has_completed_quiz);
+        $this->assertSame(18, $bossReady->submissions()->where('status', Submission::STATUS_APPROVED)->count());
     }
 
     public function test_public_and_authenticated_mvp_pages_render_without_errors(): void
