@@ -19,10 +19,17 @@
     <script src="https://unpkg.com/lucide@latest" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
 </head>
-<body class="min-h-screen bg-slate-950 text-slate-50 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
-    <div class="min-h-screen flex flex-col">
-        <!-- Top RPG Navigation Bar -->
-        <nav x-data="{ mobileOpen: false }" class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 print:hidden">
+<body class="min-h-screen bg-slate-950 text-slate-50 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 relative overflow-x-hidden">
+    <!-- Ambient Dark RPG Background Glow -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden print:hidden" aria-hidden="true">
+        <div class="absolute -top-36 left-1/4 w-[28rem] h-[28rem] rounded-full bg-cyan-500/8 blur-3xl"></div>
+        <div class="absolute top-1/3 -right-24 w-[24rem] h-[24rem] rounded-full bg-emerald-500/6 blur-3xl"></div>
+        <div class="absolute -bottom-32 left-1/3 w-[26rem] h-[26rem] rounded-full bg-amber-500/6 blur-3xl"></div>
+    </div>
+
+    <div class="relative min-h-screen flex flex-col">
+        <!-- Top RPG Navigation Bar (Glassmorphism) -->
+        <nav x-data="{ mobileOpen: false }" class="sticky top-0 z-40 bg-slate-900/80 backdrop-blur-md border-b border-slate-800/90 print:hidden">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-16 gap-4">
                     <!-- Brand -->
@@ -72,17 +79,46 @@
                             $span = max(1, $nextLevelXp - $currentFloorXp);
                             $progressPct = (int) min(100, max(0, round((($xp - $currentFloorXp) / $span) * 100)));
                             $initial = strtoupper(mb_substr($authUser->name, 0, 1));
+
+                            $navClassTheme = match($authUser->primary_class) {
+                                'The Strategist' => [
+                                    'avatar' => 'from-amber-400 to-orange-400 ring-amber-400/50',
+                                    'level' => 'text-amber-400',
+                                    'bar' => 'from-amber-400 to-yellow-300',
+                                    'pill' => 'border-amber-400/30 hover:border-amber-400/60',
+                                ],
+                                'The Vitality' => [
+                                    'avatar' => 'from-cyan-400 to-sky-400 ring-cyan-400/50',
+                                    'level' => 'text-cyan-400',
+                                    'bar' => 'from-cyan-400 to-teal-300',
+                                    'pill' => 'border-cyan-400/30 hover:border-cyan-400/60',
+                                ],
+                                'The Guardian' => [
+                                    'avatar' => 'from-emerald-400 to-teal-400 ring-emerald-400/50',
+                                    'level' => 'text-emerald-400',
+                                    'bar' => 'from-emerald-400 to-lime-300',
+                                    'pill' => 'border-emerald-400/30 hover:border-emerald-400/60',
+                                ],
+                                default => [
+                                    'avatar' => 'from-cyan-400 to-emerald-400 ring-cyan-400/40',
+                                    'level' => 'text-cyan-400',
+                                    'bar' => 'from-cyan-400 to-emerald-400',
+                                    'pill' => 'border-slate-700 hover:border-slate-600',
+                                ],
+                            };
                         @endphp
                         <div class="hidden md:flex items-center gap-3">
                             <!-- Status Bar RPG -->
                             <a href="{{ Route::has('profile.rpg') ? route('profile.rpg') : route('dashboard') }}"
-                               class="flex items-center gap-3 bg-slate-900 border border-slate-800 hover:border-slate-700 px-3.5 py-1.5 rounded-full transition"
+                               class="flex items-center gap-3 bg-slate-950/70 border {{ $navClassTheme['pill'] }} px-3.5 py-1.5 rounded-full transition"
                                title="{{ $authUser->primary_class ?? 'Novice Explorer' }} — {{ $xp }} / {{ $nextLevelXp }} XP">
-                                <div class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-cyan-400 text-slate-950 font-display font-bold text-xs flex items-center justify-center shrink-0">
+                                <div class="w-7 h-7 rounded-full bg-gradient-to-br {{ $navClassTheme['avatar'] }} ring-2 text-slate-950 font-display font-bold text-xs flex items-center justify-center shrink-0">
                                     {{ $initial }}
                                 </div>
-                                <span class="font-display font-bold text-amber-400 text-sm whitespace-nowrap">Lv. {{ $level }}</span>
-                                <progress class="progress progress-info w-24 h-2 bg-slate-800" value="{{ $progressPct }}" max="100"></progress>
+                                <span class="font-display font-bold {{ $navClassTheme['level'] }} text-sm whitespace-nowrap">Lv. {{ $level }}</span>
+                                <div class="w-24 h-2 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r {{ $navClassTheme['bar'] }} rounded-full transition-all duration-300" style="width: {{ $progressPct }}%"></div>
+                                </div>
                                 <span class="font-display text-xs text-slate-300 font-semibold whitespace-nowrap">{{ number_format($xp) }} XP</span>
                             </a>
 
@@ -105,7 +141,8 @@
                     <!-- Mobile Menu Toggle -->
                     <button @click="mobileOpen = !mobileOpen"
                             type="button"
-                            class="md:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-900 border border-slate-800">
+                            aria-label="Buka menu navigasi"
+                            class="md:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-900 border border-slate-800 cursor-pointer">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
                 </div>

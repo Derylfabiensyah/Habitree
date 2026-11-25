@@ -32,6 +32,43 @@
         default => 'bg-cyan-400',
     };
 
+    $headerAccentBorder = match($activeTree->accent_color) {
+        'amber' => 'border-amber-400/35 shadow-lg shadow-amber-500/5',
+        'cyan' => 'border-cyan-400/35 shadow-lg shadow-cyan-500/5',
+        'emerald' => 'border-emerald-400/35 shadow-lg shadow-emerald-500/5',
+        default => 'border-cyan-400/35',
+    };
+
+    $nodeIcons = [
+        'literasi-keuangan' => [
+            1 => 'wallet',
+            2 => 'pie-chart',
+            3 => 'scale',
+            4 => 'shield',
+            5 => 'ban',
+            6 => 'trending-up',
+            7 => 'crown',
+        ],
+        'gaya-hidup-sehat' => [
+            1 => 'moon',
+            2 => 'droplets',
+            3 => 'utensils',
+            4 => 'activity',
+            5 => 'smartphone-off',
+            6 => 'timer',
+            7 => 'sparkles',
+        ],
+        'aksi-hijau-sosial' => [
+            1 => 'search',
+            2 => 'shopping-bag',
+            3 => 'recycle',
+            4 => 'zap',
+            5 => 'leaf',
+            6 => 'heart-handshake',
+            7 => 'megaphone',
+        ],
+    ];
+
     // Peta node berdasarkan node_number (1..7)
     $nodesByNum = $nodes->keyBy('node_number');
 
@@ -264,7 +301,7 @@
     </div>
 
     <!-- Active Skill Tree Banner & Legend -->
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+    <div class="bg-slate-900/80 backdrop-blur-md border {{ $headerAccentBorder }} rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
             <div class="flex items-center gap-2.5">
                 <span class="px-2.5 py-0.5 rounded-full bg-slate-950 border border-slate-800 text-xs font-bold {{ $accentText }}">
@@ -330,21 +367,23 @@
                 @php
                     $pos = $coords[$node->node_number];
                     $isBoss = $node->node_number === 7;
+                    $nodeIcon = $nodeIcons[$activeTree->slug][$node->node_number] ?? 'circle-dot';
                     $cardClass = match($node->user_status) {
-                        'APPROVED' => 'bg-emerald-950/80 border-2 border-emerald-400 text-emerald-100 shadow-md shadow-emerald-500/20 hover:scale-105 cursor-pointer',
-                        'PENDING'  => 'bg-slate-900 border-2 border-amber-400 text-amber-200 shadow-md shadow-amber-500/15 hover:scale-105 cursor-pointer',
-                        'REJECTED' => 'bg-red-950/70 border-2 border-red-500 text-red-100 shadow-md shadow-red-500/20 hover:scale-105 cursor-pointer',
-                        'UNLOCKED' => "bg-slate-900 border-2 {$accentBorderUnlocked} text-white hover:scale-105 cursor-pointer",
+                        'APPROVED' => 'bg-emerald-950/80 border-2 border-emerald-400 text-emerald-100 shadow-lg shadow-emerald-500/20 hover:-translate-y-1 cursor-pointer',
+                        'PENDING'  => 'bg-slate-900 border-2 border-amber-400 text-amber-200 shadow-md shadow-amber-500/15 hover:-translate-y-1 cursor-pointer',
+                        'REJECTED' => 'bg-red-950/70 border-2 border-red-500 text-red-100 shadow-md shadow-red-500/20 hover:-translate-y-1 cursor-pointer',
+                        'UNLOCKED' => "bg-slate-900 border-2 {$accentBorderUnlocked} text-white hover:-translate-y-1 cursor-pointer",
                         default    => 'bg-slate-900/75 border border-slate-800 text-slate-500 opacity-55 hover:opacity-80 cursor-not-allowed',
                     };
                 @endphp
                 <button type="button"
                         @click="openNode({{ $node->id }})"
                         style="left: {{ $pos['left'] }}; top: {{ $pos['top'] }}; transform: translate(-50%, -50%);"
-                        class="absolute {{ $isBoss ? 'w-64 p-4' : 'w-52 p-3.5' }} rounded-2xl transition text-left z-10 {{ $cardClass }}">
+                        class="absolute {{ $isBoss ? 'w-64 p-4' : 'w-52 p-3.5' }} rounded-2xl transition-all duration-200 text-left z-10 {{ $cardClass }}">
                     <div class="flex items-center justify-between gap-2 mb-1.5">
-                        <span class="font-display text-[11px] font-bold uppercase tracking-wider opacity-80">
-                            {{ $isBoss ? 'Capstone • Node 7' : 'Node ' . $node->node_number }}
+                        <span class="inline-flex items-center gap-1.5 font-display text-[11px] font-bold uppercase tracking-wider opacity-85">
+                            <i data-lucide="{{ $nodeIcon }}" class="w-3.5 h-3.5 {{ $node->user_status === 'APPROVED' ? 'text-emerald-400' : ($node->user_status === 'UNLOCKED' ? $accentText : '') }}"></i>
+                            <span>{{ $isBoss ? 'Capstone • Node 7' : 'Node ' . $node->node_number }}</span>
                         </span>
 
                         @if($node->user_status === 'LOCKED')
@@ -386,40 +425,52 @@
         </div>
     </div>
 
-    <!-- Mobile Responsive Node Stack -->
-    <div class="md:hidden space-y-3">
+    <!-- Mobile Responsive Node Timeline -->
+    <div class="md:hidden relative pl-5 border-l-2 border-slate-800 space-y-3.5 ml-2">
         @foreach($nodes as $node)
             @php
                 $isBoss = $node->node_number === 7;
+                $nodeIcon = $nodeIcons[$activeTree->slug][$node->node_number] ?? 'circle-dot';
                 $cardClass = match($node->user_status) {
-                    'APPROVED' => 'bg-emerald-950/60 border-2 border-emerald-400 text-emerald-100',
+                    'APPROVED' => 'bg-emerald-950/60 border-2 border-emerald-400 text-emerald-100 shadow-md shadow-emerald-500/15',
                     'PENDING'  => 'bg-slate-900 border-2 border-amber-400 text-amber-200',
                     'REJECTED' => 'bg-red-950/50 border-2 border-red-500 text-red-100',
                     'UNLOCKED' => "bg-slate-900 border-2 {$accentBorderUnlocked} text-white",
                     default    => 'bg-slate-900/50 border border-slate-800 text-slate-500 opacity-60',
                 };
+                $dotColor = match($node->user_status) {
+                    'APPROVED' => 'bg-emerald-400',
+                    'PENDING' => 'bg-amber-400',
+                    'REJECTED' => 'bg-red-500',
+                    'UNLOCKED' => $accentDot . ' animate-pulse',
+                    default => 'bg-slate-700',
+                };
             @endphp
-            <button type="button"
-                    @click="openNode({{ $node->id }})"
-                    class="w-full rounded-2xl p-4 text-left transition {{ $cardClass }}">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="font-display text-xs font-bold uppercase tracking-wider">
-                        {{ $isBoss ? 'Capstone • Node 7' : 'Node ' . $node->node_number }}
-                    </span>
-                    <span class="font-display text-xs font-bold text-amber-400">+{{ $node->xp_reward }} XP</span>
-                </div>
-                <div class="font-display font-bold text-base mt-1">{{ $node->title }}</div>
-                <div class="mt-2 flex items-center justify-between text-xs">
-                    <span class="text-slate-400">
-                        @if($node->prerequisites->isEmpty())
-                            Node Awal (Terbuka)
-                        @else
-                            Syarat: Node {{ $node->prerequisites->pluck('node_number')->implode(' & ') }}
-                        @endif
-                    </span>
-                    <span class="font-semibold">{{ $node->user_status }}</span>
-                </div>
-            </button>
+            <div class="relative">
+                <span class="absolute -left-[27px] top-6 w-3 h-3 rounded-full ring-4 ring-slate-950 {{ $dotColor }}"></span>
+                <button type="button"
+                        @click="openNode({{ $node->id }})"
+                        class="w-full rounded-2xl p-4 text-left transition {{ $cardClass }}">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="inline-flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider">
+                            <i data-lucide="{{ $nodeIcon }}" class="w-3.5 h-3.5"></i>
+                            <span>{{ $isBoss ? 'Capstone • Node 7' : 'Node ' . $node->node_number }}</span>
+                        </span>
+                        <span class="font-display text-xs font-bold text-amber-400">+{{ $node->xp_reward }} XP</span>
+                    </div>
+                    <div class="font-display font-bold text-base mt-1">{{ $node->title }}</div>
+                    <div class="mt-2 flex items-center justify-between text-xs">
+                        <span class="text-slate-400">
+                            @if($node->prerequisites->isEmpty())
+                                Node Awal (Terbuka)
+                            @else
+                                Syarat: Node {{ $node->prerequisites->pluck('node_number')->implode(' & ') }}
+                            @endif
+                        </span>
+                        <span class="font-semibold">{{ $node->user_status }}</span>
+                    </div>
+                </button>
+            </div>
         @endforeach
     </div>
 
@@ -454,6 +505,7 @@
                         </div>
 
                         <button type="button" @click="closeModal()"
+                                aria-label="Tutup modal quest"
                                 class="p-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 hover:text-white transition cursor-pointer">
                             ✕
                         </button>
@@ -462,16 +514,19 @@
                     <!-- Description & Quest Prompt -->
                     <p class="text-sm text-slate-300 leading-relaxed" x-text="selectedNode.description"></p>
 
-                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-1.5">
-                        <div class="text-xs font-bold uppercase tracking-wider {{ $accentText }}">Instruksi Misi Nyata</div>
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-1.5">
+                        <div class="text-xs font-bold uppercase tracking-wider {{ $accentText }}">1. Instruksi Misi Nyata</div>
                         <p class="text-sm text-slate-100 leading-relaxed" x-text="selectedNode.quest_prompt"></p>
                     </div>
 
-                    <!-- Prerequisites -->
-                    <template x-if="selectedNode.prerequisites.length > 0">
-                        <div class="space-y-2">
-                            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Prasyarat Node</div>
-                            <div class="flex flex-wrap gap-2">
+                    <!-- Syarat Bukti & Prasyarat -->
+                    <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl p-4 space-y-2.5">
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">2. Syarat Bukti &amp; Prasyarat</div>
+                        <p class="text-xs text-slate-300">
+                            Kirimkan catatan praktik (min. 10 karakter) dan/atau foto bukti nyata (JPG/PNG/WebP, maks. 2MB). Dibutuhkan <strong class="text-slate-100">2 Approve</strong> komunitas di Guild Hall untuk lulus.
+                        </p>
+                        <template x-if="selectedNode.prerequisites.length > 0">
+                            <div class="flex flex-wrap gap-2 pt-1">
                                 <template x-for="prereq in selectedNode.prerequisites" :key="prereq.node_number">
                                     <span class="px-3 py-1 rounded-full text-xs font-medium border"
                                           :class="prereq.is_missing
@@ -481,8 +536,8 @@
                                     </span>
                                 </template>
                             </div>
-                        </div>
-                    </template>
+                        </template>
+                    </div>
 
                     <!-- LOCKED Notice -->
                     <template x-if="selectedNode.user_status === 'LOCKED'">
@@ -526,23 +581,31 @@
                             </div>
 
                             <div>
-                                <label class="block text-sm font-semibold text-slate-200 mb-1.5">
-                                    Upload Foto Bukti (Opsional, JPG/PNG/WebP maks. 2MB)
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                                    3. Upload Foto Bukti (Opsional, JPG/PNG/WebP maks. 2MB)
                                 </label>
-                                <input id="proof_image_input"
-                                       type="file"
-                                       name="proof_image"
-                                       accept="image/jpeg,image/png,image/webp"
-                                       @change="handleImageChange($event)"
-                                       class="file-input file-input-bordered w-full bg-slate-950 border-slate-800 text-slate-300 text-xs rounded-xl" />
+                                <label for="proof_image_input"
+                                       class="flex flex-col items-center justify-center gap-1.5 p-5 rounded-2xl border-2 border-dashed border-slate-700 hover:border-cyan-400/60 bg-slate-950/70 text-center transition cursor-pointer">
+                                    <span class="text-xs font-semibold text-slate-200">Klik untuk memilih gambar bukti</span>
+                                    <span class="text-[11px] text-slate-500" x-text="imageName ? 'Terpilih: ' + imageName : 'Format JPG, PNG, atau WebP (maks. 2MB)'"></span>
+                                    <input id="proof_image_input"
+                                           type="file"
+                                           name="proof_image"
+                                           accept="image/jpeg,image/png,image/webp"
+                                           @change="handleImageChange($event)"
+                                           class="sr-only" />
+                                </label>
 
                                 <template x-if="imagePreview">
-                                    <div class="mt-3 relative inline-block">
-                                        <img :src="imagePreview" alt="Preview bukti" class="max-h-44 rounded-xl border border-slate-700 object-cover">
-                                        <button type="button" @click="clearImage()"
-                                                class="mt-1.5 text-xs text-red-400 hover:text-red-300 font-semibold cursor-pointer">
-                                            Hapus foto terpilih (<span x-text="imageName"></span>)
-                                        </button>
+                                    <div class="mt-3 p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-3">
+                                        <img :src="imagePreview" alt="Preview bukti" class="h-24 w-24 rounded-lg border border-slate-700 object-cover shrink-0">
+                                        <div class="min-w-0 flex-1">
+                                            <div class="text-xs font-semibold text-slate-200 truncate" x-text="imageName"></div>
+                                            <button type="button" @click="clearImage()"
+                                                    class="mt-1 text-xs text-rose-400 hover:text-rose-300 font-semibold cursor-pointer">
+                                                Hapus foto terpilih
+                                            </button>
+                                        </div>
                                     </div>
                                 </template>
                             </div>

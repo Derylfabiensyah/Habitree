@@ -50,7 +50,7 @@
     </div>
 
     <!-- Mode 1: Kuis 5 Pertanyaan (1 pertanyaan per layar) -->
-    <form method="POST" action="{{ route('onboarding.store') }}" x-show="mode === 'quiz'" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+    <form method="POST" action="{{ route('onboarding.store') }}" x-show="mode === 'quiz'" class="bg-slate-900/80 backdrop-blur-xl border border-slate-800/90 rounded-2xl p-6 sm:p-8 shadow-2xl shadow-black/40">
         @csrf
         <input type="hidden" name="mode" value="quiz">
         <input type="hidden" name="answers[q1]" :value="answers.q1">
@@ -155,8 +155,8 @@
                 <button type="button"
                         @click="manualClass = '{{ $classItem['name'] }}'"
                         :class="manualClass === '{{ $classItem['name'] }}'
-                            ? 'bg-slate-900 border-2 {{ $ringClass }}'
-                            : 'bg-slate-900/70 border border-slate-800 hover:border-slate-700'"
+                            ? 'bg-slate-900/95 backdrop-blur-xl border-2 {{ $ringClass }}'
+                            : 'bg-slate-900/70 backdrop-blur-md border border-slate-800 hover:border-slate-700 hover:-translate-y-0.5'"
                         class="text-left p-6 rounded-2xl transition cursor-pointer flex flex-col justify-between">
                     <div>
                         <span class="text-xs font-bold uppercase tracking-wider {{ $textAccent }}">{{ $classItem['name'] }}</span>
