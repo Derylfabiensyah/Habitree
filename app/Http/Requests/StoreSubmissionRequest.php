@@ -25,6 +25,7 @@ class StoreSubmissionRequest extends FormRequest
         return [
             'proof_text' => ['nullable', 'string', 'min:10', 'max:2000'],
             'proof_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'shared_to_circle' => ['nullable', 'boolean'],
         ];
     }
 
@@ -40,7 +41,7 @@ class StoreSubmissionRequest extends FormRequest
             if (! $hasText && ! $hasImage) {
                 $validator->errors()->add(
                     'proof_text',
-                    'Minimal isi catatan bukti praktik atau unggah foto bukti quest.'
+                    'Minimal isi catatan refleksi atau unggah foto bukti langkah ini.'
                 );
             }
         });
@@ -54,7 +55,7 @@ class StoreSubmissionRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'proof_text.min' => 'Catatan bukti minimal 10 karakter agar reviewer bisa memvalidasi dengan jelas.',
+            'proof_text.min' => 'Catatan refleksi minimal 10 karakter agar tersimpan dengan jelas di jurnalmu.',
             'proof_image.image' => 'File bukti harus berupa gambar yang valid.',
             'proof_image.mimes' => 'Format foto bukti hanya boleh JPG, JPEG, PNG, atau WebP.',
             'proof_image.max' => 'Ukuran foto bukti maksimal 2MB.',

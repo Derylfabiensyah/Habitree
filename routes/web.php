@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\DailyCheckinController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\PeerReviewController;
 use App\Http\Controllers\ProfileController;
@@ -16,22 +18,24 @@ Route::get('/', function () {
 })->name('home');
 
 Route::middleware('auth')->group(function () {
-    // Character Creation Onboarding Quiz
+    // Kuis Fokus Kebiasaan Awal
     Route::get('/onboarding', [OnboardingController::class, 'show'])->name('onboarding.quiz');
     Route::post('/onboarding', [OnboardingController::class, 'store'])->name('onboarding.store');
 
-    // Interactive Skill Tree & Dashboard
-    Route::get('/dashboard', [SkillTreeController::class, 'index'])->name('dashboard');
-    Route::get('/skill-trees/{skillTree:slug?}', [SkillTreeController::class, 'index'])->name('skill-trees.show');
+    // Beranda Hari Ini (Maskot Hidup + Check-in 5 Detik)
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::post('/check-ins/today', [DailyCheckinController::class, 'store'])->name('checkins.today.store');
 
-    // Quest Proof Submissions
+    // Jalur Tumbuh 7 Langkah
+    Route::get('/skill-trees/{skillTree:slug?}', [SkillTreeController::class, 'index'])->name('skill-trees.show');
     Route::post('/nodes/{node}/submissions', [SubmissionController::class, 'store'])->name('submissions.store');
 
-    // Guild Hall (Community Peer-Review)
-    Route::get('/guild-hall', [PeerReviewController::class, 'index'])->name('reviews.index');
-    Route::post('/guild-hall/{submission}/review', [PeerReviewController::class, 'store'])->name('reviews.store');
+    // Lingkar Apresiasi (Komunitas Non-Blocking)
+    Route::get('/lingkar', [PeerReviewController::class, 'index'])->name('reviews.index');
+    Route::redirect('/guild-hall', '/lingkar');
+    Route::post('/lingkar/{submission}/apresiasi', [PeerReviewController::class, 'store'])->name('reviews.store');
 
-    // RPG Profile, Badges, Quest Log & Leaderboard + Breeze Account Settings
+    // Jurnal, Sertifikat Digital & Pengaturan Akun
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile.rpg');
     Route::get('/profile/certificates/{skillTree:slug}', [ProfileController::class, 'certificate'])->name('profile.certificate');
     Route::get('/profile/settings', [ProfileController::class, 'edit'])->name('profile.edit');

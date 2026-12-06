@@ -23,7 +23,20 @@ class Submission extends Model
         'proof_text',
         'proof_image_path',
         'status',
+        'shared_to_circle',
     ];
+
+    /**
+     * Attribute type casts.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'shared_to_circle' => 'boolean',
+        ];
+    }
 
     /**
      * User who submitted this quest proof.

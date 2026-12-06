@@ -23,8 +23,8 @@ class StorePeerReviewRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'decision' => ['required', Rule::in(['approve', 'reject'])],
-            'feedback' => ['required', 'string', 'min:5', 'max:1000'],
+            'decision' => ['nullable', Rule::in(['approve'])],
+            'feedback' => ['required', 'string', 'min:3', 'max:500'],
         ];
     }
 
@@ -36,9 +36,10 @@ class StorePeerReviewRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'decision.required' => 'Pilih keputusan Approve atau Reject.',
-            'feedback.required' => 'Komentar feedback wajib diisi sebelum mengirim review.',
-            'feedback.min' => 'Komentar feedback minimal 5 karakter.',
+            'decision.in' => 'Di Lingkar Apresiasi hanya tersedia dukungan positif.',
+            'feedback.required' => 'Tuliskan pesan semangat singkat terlebih dahulu.',
+            'feedback.min' => 'Pesan semangat minimal 3 karakter.',
+            'feedback.max' => 'Pesan semangat maksimal 500 karakter.',
         ];
     }
 }

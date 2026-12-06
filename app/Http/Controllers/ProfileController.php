@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\DailyCheckin;
 use App\Models\SkillTree;
 use App\Models\Submission;
 use App\Models\User;
+use App\Services\DailyCheckinService;
 use App\Services\GamificationService;
 use App\Services\SkillTreeService;
 use Illuminate\Http\RedirectResponse;
@@ -17,12 +19,13 @@ use Illuminate\View\View;
 class ProfileController extends Controller
 {
     /**
-     * Tampilkan Character Sheet RPG, 3 Badge Slot, Quest Log, dan Leaderboard Top 10 XP.
+     * Tampilkan Jurnal & Pencapaian, 3 topik, riwayat check-in harian, log langkah, dan komunitas teraktif.
      */
     public function show(
         Request $request,
         SkillTreeService $skillTreeService,
-        GamificationService $gamification
+        GamificationService $gamification,
+        DailyCheckinService $checkinService
     ): View {
         $user = $request->user();
 
@@ -33,15 +36,22 @@ class ProfileController extends Controller
 
         $treeProgress = $skillTreeService->getTreeProgressCounts($user);
         $completedSlugs = $skillTreeService->getCompletedTreeSlugs($user);
+        $checkinSummary = $checkinService->getSummaryForUser($user);
 
-        // Eager load node, skillTree, dan peerReviews untuk Quest Log bebas N+1
+        $recentCheckins = DailyCheckin::query()
+            ->where('user_id', $user->id)
+            ->orderByDesc('checked_in_date')
+            ->limit(14)
+            ->get();
+
+        // Eager load node, skillTree, dan peerReviews untuk Jurnal langkah bebas N+1
         $questLogs = Submission::query()
             ->where('user_id', $user->id)
             ->with(['node.skillTree', 'peerReviews.reviewer'])
             ->latest()
             ->get();
 
-        // Leaderboard Top 10 Adventurer berdasarkan XP tertinggi
+        // Komunitas Teraktif Top 10 berdasarkan Poin Tumbuh
         $leaderboard = User::query()
             ->orderByDesc('xp')
             ->orderByDesc('level')
@@ -55,6 +65,8 @@ class ProfileController extends Controller
             'skillTrees' => $skillTrees,
             'treeProgress' => $treeProgress,
             'completedSlugs' => $completedSlugs,
+            'checkinSummary' => $checkinSummary,
+            'recentCheckins' => $recentCheckins,
             'questLogs' => $questLogs,
             'leaderboard' => $leaderboard,
             'reviewsGivenCount' => $user->peerReviews()->count(),

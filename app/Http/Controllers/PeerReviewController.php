@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StorePeerReviewRequest;
 use App\Models\PeerReview;
+use App\Models\SkillTree;
 use App\Models\Submission;
 use App\Services\GamificationService;
 use Illuminate\Http\RedirectResponse;
@@ -13,71 +14,64 @@ use Illuminate\View\View;
 class PeerReviewController extends Controller
 {
     /**
-     * Tampilkan Guild Hall dengan antrean cerdas:
-     * hanya menampilkan submission pending milik orang lain pada node yang sudah diselesaikan reviewer.
+     * Tampilkan Lingkar Apresiasi: refleksi yang dibagikan anggota lain
+     * dan belum diberi apresiasi oleh pengguna aktif (tanpa syarat mastery).
      */
     public function index(Request $request): View
     {
-        $reviewer = $request->user();
+        $user = $request->user();
+        $activeTopic = $request->query('topic');
 
-        $masteredNodeIds = Submission::query()
-            ->where('user_id', $reviewer->id)
+        $skillTrees = SkillTree::query()->orderBy('id')->get();
+
+        // Eager loading penuh agar bebas N+1 saat merender kartu Lingkar Apresiasi
+        $feed = Submission::query()
             ->where('status', Submission::STATUS_APPROVED)
-            ->pluck('node_id')
-            ->unique()
-            ->values();
-
-        // Eager loading penuh agar bebas N+1 saat merender kartu review
-        $queue = Submission::query()
-            ->where('status', Submission::STATUS_PENDING)
-            ->where('user_id', '!=', $reviewer->id)
-            ->whereIn('node_id', $masteredNodeIds)
-            ->whereDoesntHave('peerReviews', function ($query) use ($reviewer) {
-                $query->where('reviewer_id', $reviewer->id);
+            ->where('shared_to_circle', true)
+            ->where('user_id', '!=', $user->id)
+            ->whereDoesntHave('peerReviews', function ($query) use ($user) {
+                $query->where('reviewer_id', $user->id);
+            })
+            ->when($activeTopic, function ($query) use ($activeTopic) {
+                $query->whereHas('node.skillTree', fn ($q) => $q->where('slug', $activeTopic));
             })
             ->with(['user', 'node.skillTree', 'peerReviews.reviewer'])
-            ->oldest()
+            ->latest()
             ->get();
 
-        $reviewsCount = PeerReview::query()
-            ->where('reviewer_id', $reviewer->id)
+        $appreciationsGivenCount = PeerReview::query()
+            ->where('reviewer_id', $user->id)
             ->count();
 
         return view('reviews.index', [
-            'queue' => $queue,
-            'masteredCount' => $masteredNodeIds->count(),
-            'reviewsCount' => $reviewsCount,
-            'reviewXpEarned' => $reviewsCount * GamificationService::REVIEWER_XP_REWARD,
+            'queue' => $feed,
+            'skillTrees' => $skillTrees,
+            'activeTopic' => $activeTopic,
+            'reviewsCount' => $appreciationsGivenCount,
+            'reviewXpEarned' => $appreciationsGivenCount * GamificationService::APPRECIATION_POINTS_REWARD,
         ]);
     }
 
     /**
-     * Proses keputusan Approve/Reject beserta feedback wajib dan hitung konsensus.
+     * Kirim pesan semangat (+5 Poin Apresiasi) di Lingkar Apresiasi.
      */
     public function store(
         StorePeerReviewRequest $request,
         Submission $submission,
         GamificationService $gamification
     ): RedirectResponse {
-        $validated = $request->validated();
-
-        $result = $gamification->processPeerReview(
+        $result = $gamification->giveAppreciation(
             $submission,
             $request->user(),
-            $validated['decision'],
-            $validated['feedback']
+            $request->validated('feedback')
         );
 
-        $message = 'Review terkirim! Kamu mendapat +'.$result['reviewer_xp_awarded'].' XP.';
-        if ($result['final_status'] === Submission::STATUS_APPROVED) {
-            $message .= ' Konsensus tercapai (2 Approve) — Quest dinyatakan LULUS!';
-        } elseif ($result['final_status'] === Submission::STATUS_REJECTED) {
-            $message .= ' Konsensus tercapai (2 Reject) — Pemilik quest diminta mengirim ulang.';
-        }
+        $redirect = back()->with(
+            'success',
+            'Apresiasi terkirim! Kamu mendapat +'.$result['points_awarded'].' Poin Apresiasi.'
+        );
 
-        $redirect = back()->with('success', $message);
-
-        if ($result['reviewer_leveled_up']) {
+        if ($result['leveled_up']) {
             $redirect->with('level_up', true);
         }
 

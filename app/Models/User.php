@@ -51,6 +51,27 @@ class User extends Authenticatable
     }
 
     /**
+     * Daily 5-second check-in logs owned by this user.
+     */
+    public function dailyCheckins(): HasMany
+    {
+        return $this->hasMany(DailyCheckin::class);
+    }
+
+    /**
+     * Label fokus kebiasaan non-RPG untuk ditampilkan di UI Warm Daylight.
+     */
+    public function focusLabel(): string
+    {
+        return match ($this->primary_class) {
+            'The Strategist' => 'Pengelola Keuangan',
+            'The Vitality' => 'Penjaga Pola Tidur & Energi',
+            'The Guardian' => 'Penggerak Aksi Hijau',
+            default => 'Penumbuh Kebiasaan',
+        };
+    }
+
+    /**
      * Calculate current level XP progress bounds and percentage.
      *
      * @return array{current_xp: int, level: int, floor_xp: int, next_level_xp: int, xp_into_level: int, xp_needed: int, percentage: int}

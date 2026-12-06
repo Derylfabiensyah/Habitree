@@ -13,6 +13,8 @@ class GamificationService
 {
     public const REVIEWER_XP_REWARD = 15;
 
+    public const APPRECIATION_POINTS_REWARD = 5;
+
     public const CONSENSUS_THRESHOLD = 2;
 
     /**
@@ -167,7 +169,7 @@ class GamificationService
             ],
             [
                 'id' => 'q5',
-                'question' => 'Jika kamu berhasil menyelesaikan tantangan puncak (Capstone), pencapaian mana yang paling berdampak untuk hidupmu saat ini?',
+                'question' => 'Jika berhasil menuntaskan satu jalur hingga Langkah Puncak (Capstone), pencapaian mana yang paling berarti bagimu saat ini?',
                 'options' => [
                     [
                         'key' => 'a',
@@ -237,6 +239,59 @@ class GamificationService
             'The Guardian' => 'aksi-hijau-sosial',
             default => 'literasi-keuangan',
         };
+    }
+
+    /**
+     * Berikan apresiasi hangat pada refleksi anggota lain di Lingkar Apresiasi.
+     * - Tidak memblokir progres pemilik langkah (non-blocking).
+     * - Anti self-appreciation & anti double-appreciation.
+     * - Pemberi apresiasi mendapat +5 Poin Tumbuh.
+     *
+     * @return array{points_awarded: int, leveled_up: bool}
+     *
+     * @throws AuthorizationException
+     * @throws ValidationException
+     */
+    public function giveAppreciation(
+        Submission $submission,
+        User $cheerleader,
+        string $message
+    ): array {
+        return DB::transaction(function () use ($submission, $cheerleader, $message) {
+            $lockedSubmission = Submission::query()
+                ->whereKey($submission->id)
+                ->with('peerReviews')
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($lockedSubmission->user_id === $cheerleader->id) {
+                throw new AuthorizationException('Kamu tidak dapat memberi apresiasi pada refleksimu sendiri.');
+            }
+
+            if ($lockedSubmission->status !== Submission::STATUS_APPROVED || ! $lockedSubmission->shared_to_circle) {
+                throw ValidationException::withMessages([
+                    'submission' => 'Refleksi ini belum dibagikan ke Lingkar Apresiasi.',
+                ]);
+            }
+
+            if ($lockedSubmission->peerReviews->contains('reviewer_id', $cheerleader->id)) {
+                throw new AuthorizationException('Kamu sudah memberi apresiasi untuk refleksi ini.');
+            }
+
+            PeerReview::create([
+                'submission_id' => $lockedSubmission->id,
+                'reviewer_id' => $cheerleader->id,
+                'decision' => PeerReview::DECISION_APPROVE,
+                'feedback' => trim($message),
+            ]);
+
+            $reward = $this->awardXp($cheerleader, self::APPRECIATION_POINTS_REWARD);
+
+            return [
+                'points_awarded' => self::APPRECIATION_POINTS_REWARD,
+                'leveled_up' => $reward['leveled_up'],
+            ];
+        });
     }
 
     /**
