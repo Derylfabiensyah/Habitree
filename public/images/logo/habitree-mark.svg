@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <!-- Soft mint-cream rounded backdrop -->
+  <rect width="128" height="128" rx="28" fill="#ECFDF5"/>
+
+  <!-- Subtle ground shadow -->
+  <ellipse cx="64" cy="111" rx="28" ry="4.5" fill="#15803D" fill-opacity="0.12"/>
+
+  <!-- Trunk & Pixar-style roots + stubby branch arms -->
+  <path d="M51 64 L48 92 C47 98 37 101 35 105 C34 108 39 110 46 109 C51 108 54 106 56 105 C56 108 54 111 58 112 C62 113 64 109 64 106 C64 109 66 113 70 112 C74 111 72 108 72 105 C74 106 77 108 82 109 C89 110 94 108 93 105 C91 101 81 98 80 92 L77 64 Z" fill="#C88A5B"/>
+  <!-- Stubby raised branch arms -->
+  <path d="M49 77 L37 70 C35 69 33 71 34 73 C35 75 37 76 48 82 Z" fill="#C88A5B"/>
+  <path d="M79 77 L91 70 C93 69 95 71 94 73 C93 75 91 76 80 82 Z" fill="#C88A5B"/>
+  <!-- Subtle trunk bark shadow under canopy -->
+  <path d="M50 66 Q64 71 78 66 L77 73 Q64 76 51 73 Z" fill="#A86D43" fill-opacity="0.35"/>
+
+  <!-- Tiny minimalist ^ ◡ ^ face -->
+  <path d="M55 77.5 Q57.5 74.5 60 77.5" stroke="#4A2C18" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <path d="M68 77.5 Q70.5 74.5 73 77.5" stroke="#4A2C18" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <path d="M61.5 81 Q64 84 66.5 81" stroke="#4A2C18" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+
+  <!-- Canopy back/lower puffs (darker botanical green for flat depth) -->
+  <circle cx="34" cy="52" r="16" fill="#166534"/>
+  <circle cx="94" cy="52" r="16" fill="#166534"/>
+  <circle cx="44" cy="60" r="15" fill="#166534"/>
+  <circle cx="84" cy="60" r="15" fill="#166534"/>
+
+  <!-- Canopy main puffs (Habitree botanical green #15803D) -->
+  <circle cx="43" cy="36" r="18" fill="#15803D"/>
+  <circle cx="85" cy="36" r="18" fill="#15803D"/>
+  <circle cx="64" cy="29" r="21" fill="#15803D"/>
+  <circle cx="33" cy="48" r="15" fill="#15803D"/>
+  <circle cx="95" cy="48" r="15" fill="#15803D"/>
+  <circle cx="48" cy="53" r="16" fill="#15803D"/>
+  <circle cx="80" cy="53" r="16" fill="#15803D"/>
+  <circle cx="64" cy="49" r="21" fill="#22C55E" fill-opacity="0.22"/>
+  <circle cx="64" cy="47" r="19" fill="#15803D"/>
+
+  <!-- Flat highlight accents (clean geometric leaf-top sheen) -->
+  <circle cx="64" cy="28" r="14" fill="#22C55E" fill-opacity="0.24"/>
+  <circle cx="64" cy="46" r="13" fill="#22C55E" fill-opacity="0.18"/>
+</svg>
