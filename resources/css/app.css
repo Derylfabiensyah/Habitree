@@ -5,13 +5,31 @@
 @source '../views/**/*.blade.php';
 
 @plugin "daisyui" {
-    themes: dark --default;
+    themes: light --default;
 }
 
 @theme {
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --color-paper: #FAF6EE;
+    --color-card: #FFFFFF;
+    --color-soft: #F4EFE6;
+    --color-warm-border: #E5DDD0;
+    --color-ink: #1C1917;
+    --color-ink-muted: #57534E;
+    --color-botanical: #15803D;
+    --color-botanical-soft: #DCFCE7;
+    --color-terracotta: #C2410C;
+    --color-mascot-bg: #ECFDF5;
+}
+
+@layer base {
+    body {
+        background-color: #FAF6EE;
+        color: #1C1917;
+    }
 }
 
 @layer utilities {

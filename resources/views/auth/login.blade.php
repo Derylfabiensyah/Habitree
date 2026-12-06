@@ -2,8 +2,11 @@
     @section('title', 'Masuk — Habitree')
 
     <div class="mb-6 text-center">
-        <h1 class="font-display font-bold text-2xl text-slate-50">Masuk ke Habitree</h1>
-        <p class="text-sm text-slate-400 mt-1">Lanjutkan progres Skill Tree dan bantu review di Guild Hall.</p>
+        <div class="w-20 h-20 mx-auto mb-3 rounded-2xl bg-[#ECFDF5] border border-[#E5DDD0] overflow-hidden">
+            <img src="{{ asset('images/mascot/habitree-happy.jpg') }}" alt="Maskot Habitree" class="w-full h-full object-cover">
+        </div>
+        <h1 class="font-bold text-2xl text-[#1C1917]">Masuk ke Habitree</h1>
+        <p class="text-sm text-[#57534E] mt-1">Lanjutkan check-in harian dan jalur tumbuhmu.</p>
     </div>
 
     <!-- Session Status -->
@@ -14,7 +17,7 @@
 
         <!-- Email Address -->
         <div>
-            <label for="email" class="block text-sm font-medium text-slate-300 mb-1.5">Email</label>
+            <label for="email" class="block text-sm font-semibold text-[#1C1917] mb-1.5">Email</label>
             <input id="email"
                    type="email"
                    name="email"
@@ -23,13 +26,13 @@
                    autofocus
                    autocomplete="username"
                    placeholder="nama@habitree.test"
-                   class="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-slate-100 px-4 py-2.5 text-sm outline-none transition" />
-            <x-input-error :messages="$errors->get('email')" class="mt-1.5 text-xs text-red-400" />
+                   class="w-full rounded-xl bg-[#FAF6EE]/60 border border-[#E5DDD0] focus:border-[#15803D] focus:ring-2 focus:ring-[#15803D]/20 text-[#1C1917] px-4 py-2.5 text-sm outline-none transition" />
+            <x-input-error :messages="$errors->get('email')" class="mt-1.5 text-xs text-red-600" />
         </div>
 
         <!-- Password -->
         <div>
-            <label for="password" class="block text-sm font-medium text-slate-300 mb-1.5">Password</label>
+            <label for="password" class="block text-sm font-semibold text-[#1C1917] mb-1.5">Password</label>
             <input id="password"
                    type="password"
                    name="password"
@@ -37,69 +40,69 @@
                    required
                    autocomplete="current-password"
                    placeholder="••••••••"
-                   class="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-slate-100 px-4 py-2.5 text-sm outline-none transition" />
-            <x-input-error :messages="$errors->get('password')" class="mt-1.5 text-xs text-red-400" />
+                   class="w-full rounded-xl bg-[#FAF6EE]/60 border border-[#E5DDD0] focus:border-[#15803D] focus:ring-2 focus:ring-[#15803D]/20 text-[#1C1917] px-4 py-2.5 text-sm outline-none transition" />
+            <x-input-error :messages="$errors->get('password')" class="mt-1.5 text-xs text-red-600" />
         </div>
 
         <!-- Remember Me -->
         <div class="flex items-center justify-between text-sm">
-            <label for="remember_me" class="inline-flex items-center gap-2 text-slate-400 cursor-pointer">
-                <input id="remember_me" type="checkbox" name="remember" class="checkbox checkbox-xs checkbox-info border-slate-700">
+            <label for="remember_me" class="inline-flex items-center gap-2 text-[#57534E] cursor-pointer">
+                <input id="remember_me" type="checkbox" name="remember" class="rounded border-[#E5DDD0] text-[#15803D] focus:ring-[#15803D]">
                 <span>Ingat saya</span>
             </label>
         </div>
 
         <button type="submit"
-                class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:opacity-95 text-slate-950 font-display font-bold text-sm shadow-lg shadow-cyan-500/20 transition cursor-pointer">
-            Masuk ke Arena
+                class="w-full py-3 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-bold text-sm shadow-xs transition cursor-pointer">
+            Masuk ke Jurnal
         </button>
 
         <!-- Quick Demo Helper -->
-        <div class="mt-5 pt-5 border-t border-slate-800">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Akun Demo Siap Pakai (Password: password)</p>
+        <div class="mt-5 pt-5 border-t border-[#E5DDD0]">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-[#57534E] mb-2.5">Akun Demo Siap Pakai (Password: password)</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <button type="button"
                         @click="email = 'pemula@habitree.test'; password = 'password'"
-                        class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-cyan-400/60 text-left transition cursor-pointer">
-                    <div class="text-xs font-bold text-cyan-400">Akun Pemula</div>
-                    <div class="text-[11px] text-slate-400 truncate">pemula@habitree.test</div>
+                        class="p-2.5 rounded-xl bg-[#FAF6EE] border border-[#E5DDD0] hover:border-[#15803D] text-left transition cursor-pointer">
+                    <div class="text-xs font-bold text-[#15803D]">Akun Pemula</div>
+                    <div class="text-[11px] text-[#57534E] truncate">pemula@habitree.test</div>
                 </button>
                 <button type="button"
                         @click="email = 'sedang@habitree.test'; password = 'password'"
-                        class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-emerald-400/60 text-left transition cursor-pointer">
-                    <div class="text-xs font-bold text-emerald-400">Akun Menengah</div>
-                    <div class="text-[11px] text-slate-400 truncate">sedang@habitree.test</div>
+                        class="p-2.5 rounded-xl bg-[#FAF6EE] border border-[#E5DDD0] hover:border-[#15803D] text-left transition cursor-pointer">
+                    <div class="text-xs font-bold text-[#15803D]">Akun Menengah</div>
+                    <div class="text-[11px] text-[#57534E] truncate">sedang@habitree.test</div>
                 </button>
                 <button type="button"
                         @click="email = 'senior@habitree.test'; password = 'password'"
-                        class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-400/60 text-left transition cursor-pointer">
-                    <div class="text-xs font-bold text-amber-400">Akun Senior</div>
-                    <div class="text-[11px] text-slate-400 truncate">senior@habitree.test</div>
+                        class="p-2.5 rounded-xl bg-[#FAF6EE] border border-[#E5DDD0] hover:border-[#C2410C] text-left transition cursor-pointer">
+                    <div class="text-xs font-bold text-[#C2410C]">Akun Senior</div>
+                    <div class="text-[11px] text-[#57534E] truncate">senior@habitree.test</div>
                 </button>
                 <button type="button"
                         @click="email = 'bossready@habitree.test'; password = 'password'"
-                        class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-rose-400/60 text-left transition cursor-pointer">
-                    <div class="text-xs font-bold text-rose-400">Siap Capstone (Node 7)</div>
-                    <div class="text-[11px] text-slate-400 truncate">bossready@habitree.test</div>
+                        class="p-2.5 rounded-xl bg-[#FAF6EE] border border-[#E5DDD0] hover:border-[#C2410C] text-left transition cursor-pointer">
+                    <div class="text-xs font-bold text-[#C2410C]">Siap Langkah Puncak</div>
+                    <div class="text-[11px] text-[#57534E] truncate">bossready@habitree.test</div>
                 </button>
                 <button type="button"
                         @click="email = 'mentor1@habitree.test'; password = 'password'"
-                        class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-violet-400/60 text-left transition cursor-pointer">
-                    <div class="text-xs font-bold text-violet-400">Mentor 1 (Tamat 7/7)</div>
-                    <div class="text-[11px] text-slate-400 truncate">mentor1@habitree.test</div>
+                        class="p-2.5 rounded-xl bg-[#FAF6EE] border border-[#E5DDD0] hover:border-[#15803D] text-left transition cursor-pointer">
+                    <div class="text-xs font-bold text-[#1C1917]">Tamat 7/7 (1)</div>
+                    <div class="text-[11px] text-[#57534E] truncate">mentor1@habitree.test</div>
                 </button>
                 <button type="button"
                         @click="email = 'mentor2@habitree.test'; password = 'password'"
-                        class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-violet-400/60 text-left transition cursor-pointer">
-                    <div class="text-xs font-bold text-violet-400">Mentor 2 (Tamat 7/7)</div>
-                    <div class="text-[11px] text-slate-400 truncate">mentor2@habitree.test</div>
+                        class="p-2.5 rounded-xl bg-[#FAF6EE] border border-[#E5DDD0] hover:border-[#15803D] text-left transition cursor-pointer">
+                    <div class="text-xs font-bold text-[#1C1917]">Tamat 7/7 (2)</div>
+                    <div class="text-[11px] text-[#57534E] truncate">mentor2@habitree.test</div>
                 </button>
             </div>
         </div>
     </form>
 
-    <p class="mt-6 text-center text-sm text-slate-400">
-        Belum punya karakter?
-        <a href="{{ route('register') }}" class="text-cyan-400 hover:text-cyan-300 font-semibold">Daftar sekarang</a>
+    <p class="mt-6 text-center text-sm text-[#57534E]">
+        Belum punya akun?
+        <a href="{{ route('register') }}" class="text-[#15803D] hover:underline font-semibold">Daftar sekarang</a>
     </p>
 </x-guest-layout>

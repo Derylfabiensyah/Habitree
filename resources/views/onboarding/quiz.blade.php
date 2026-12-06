@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Character Creation — Habitree')
+@section('title', 'Pilih Fokus Kebiasaan — Habitree')
 
 @section('content')
 <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-4"
@@ -29,28 +29,31 @@
 
     <!-- Header -->
     <div class="text-center mb-8">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-semibold text-cyan-400 mb-3">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-            <span>Character Creation</span>
+        <div class="w-24 h-24 mx-auto mb-4 rounded-2xl bg-[#ECFDF5] border border-[#E5DDD0] overflow-hidden shadow-xs">
+            <img src="{{ asset('images/mascot/habitree-happy.jpg') }}" alt="Maskot Habitree" class="w-full h-full object-cover">
         </div>
-        <h1 class="font-display font-bold text-3xl sm:text-4xl text-slate-50">Tentukan Class Awalmu</h1>
-        <p class="text-sm text-slate-400 mt-2 max-w-xl mx-auto">
-            Jawab 5 pertanyaan singkat untuk menemukan fokus Skill Tree paling cocok, atau pilih manual sesuai tujuanmu.
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DCFCE7] text-xs font-semibold text-[#15803D] mb-3">
+            <i data-lucide="sprout" class="w-3.5 h-3.5"></i>
+            <span>Mulai Perjalananmu</span>
+        </div>
+        <h1 class="font-bold text-2xl sm:text-3xl text-[#1C1917]">Tentukan Fokus Kebiasaan Awalmu</h1>
+        <p class="text-sm text-[#57534E] mt-2 max-w-xl mx-auto">
+            Jawab 5 pertanyaan singkat untuk menemukan jalur tumbuh paling relevan, atau pilih sendiri topik yang ingin kamu prioritaskan.
         </p>
 
         <!-- Toggle Mode -->
         <div class="mt-5 flex justify-center">
             <button type="button"
                     @click="mode = (mode === 'quiz' ? 'manual' : 'quiz')"
-                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300 transition cursor-pointer">
-                <span x-show="mode === 'quiz'">Lewati / Pilih Manual Class</span>
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-[#F4EFE6] border border-[#E5DDD0] text-xs font-semibold text-[#57534E] transition cursor-pointer">
+                <span x-show="mode === 'quiz'">Lewati &amp; Pilih Topik Sendiri</span>
                 <span x-show="mode === 'manual'" style="display: none;">Kembali ke Kuis 5 Pertanyaan</span>
             </button>
         </div>
     </div>
 
-    <!-- Mode 1: Kuis 5 Pertanyaan (1 pertanyaan per layar) -->
-    <form method="POST" action="{{ route('onboarding.store') }}" x-show="mode === 'quiz'" class="bg-slate-900/80 backdrop-blur-xl border border-slate-800/90 rounded-2xl p-6 sm:p-8 shadow-2xl shadow-black/40">
+    <!-- Mode 1: Kuis 5 Pertanyaan -->
+    <form method="POST" action="{{ route('onboarding.store') }}" x-show="mode === 'quiz'" class="bg-white border border-[#E5DDD0] rounded-2xl p-6 sm:p-8 shadow-xs">
         @csrf
         <input type="hidden" name="mode" value="quiz">
         <input type="hidden" name="answers[q1]" :value="answers.q1">
@@ -60,19 +63,19 @@
         <input type="hidden" name="answers[q5]" :value="answers.q5">
 
         <!-- Progress Header -->
-        <div class="flex items-center justify-between text-xs font-semibold text-slate-400 mb-3">
-            <span class="font-display text-cyan-400" x-text="`Pertanyaan ${step + 1} dari ${total}`"></span>
+        <div class="flex items-center justify-between text-xs font-semibold text-[#57534E] mb-3">
+            <span class="text-[#15803D]" x-text="`Pertanyaan ${step + 1} dari ${total}`"></span>
             <span x-text="`${Math.round(((step + 1) / total) * 100)}%`"></span>
         </div>
-        <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden mb-8 border border-slate-800">
-            <div class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300"
+        <div class="w-full h-2 bg-[#F4EFE6] rounded-full overflow-hidden mb-8">
+            <div class="h-full bg-[#15803D] rounded-full transition-all duration-300"
                  :style="`width: ${((step + 1) / total) * 100}%`"></div>
         </div>
 
         <!-- Pertanyaan per Layar -->
         @foreach($questions as $index => $q)
             <div x-show="step === {{ $index }}" x-transition.opacity.duration.200ms>
-                <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-50 leading-snug mb-6">
+                <h2 class="font-bold text-xl sm:text-2xl text-[#1C1917] leading-snug mb-6">
                     {{ $q['question'] }}
                 </h2>
 
@@ -81,13 +84,13 @@
                         <button type="button"
                                 @click="selectAnswer('{{ $q['id'] }}', '{{ $option['key'] }}')"
                                 :class="answers['{{ $q['id'] }}'] === '{{ $option['key'] }}'
-                                    ? 'bg-cyan-500/10 border-cyan-400 text-slate-50 shadow-lg shadow-cyan-500/10'
-                                    : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700 hover:bg-slate-950/80'"
+                                    ? 'bg-[#DCFCE7]/60 border-[#15803D] text-[#1C1917]'
+                                    : 'bg-[#FAF6EE]/60 border-[#E5DDD0] text-[#57534E] hover:border-[#15803D]/40'"
                                 class="w-full text-left p-4 rounded-xl border-2 transition flex items-start gap-3.5 cursor-pointer">
                             <span :class="answers['{{ $q['id'] }}'] === '{{ $option['key'] }}'
-                                    ? 'bg-cyan-400 text-slate-950 border-cyan-400'
-                                    : 'bg-slate-900 text-slate-400 border-slate-700'"
-                                  class="w-7 h-7 rounded-lg border font-display font-bold text-xs flex items-center justify-center uppercase shrink-0 mt-0.5">
+                                    ? 'bg-[#15803D] text-white border-[#15803D]'
+                                    : 'bg-white text-[#57534E] border-[#E5DDD0]'"
+                                  class="w-7 h-7 rounded-lg border font-bold text-xs flex items-center justify-center uppercase shrink-0 mt-0.5">
                                 {{ $option['key'] }}
                             </span>
                             <span class="text-sm sm:text-base font-medium leading-relaxed">{{ $option['label'] }}</span>
@@ -96,11 +99,11 @@
                 </div>
 
                 <!-- Navigation Buttons -->
-                <div class="mt-8 flex items-center justify-between gap-4 pt-6 border-t border-slate-800">
+                <div class="mt-8 flex items-center justify-between gap-4 pt-6 border-t border-[#E5DDD0]">
                     <button type="button"
                             @click="step = Math.max(0, step - 1)"
                             x-show="step > 0"
-                            class="px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 text-sm font-medium text-slate-300 transition cursor-pointer">
+                            class="px-4 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#E5DDD0] hover:bg-[#F4EFE6] text-sm font-semibold text-[#57534E] transition cursor-pointer">
                         &larr; Sebelumnya
                     </button>
                     <div x-show="step === 0"></div>
@@ -110,19 +113,19 @@
                                 @click="if (canAdvance('{{ $q['id'] }}')) step++"
                                 :disabled="!canAdvance('{{ $q['id'] }}')"
                                 :class="canAdvance('{{ $q['id'] }}')
-                                    ? 'bg-cyan-400 hover:bg-cyan-300 text-slate-950 cursor-pointer'
-                                    : 'bg-slate-800 text-slate-500 cursor-not-allowed'"
-                                class="px-6 py-2.5 rounded-xl font-display font-bold text-sm transition">
+                                    ? 'bg-[#15803D] hover:bg-[#166534] text-white cursor-pointer'
+                                    : 'bg-[#F4EFE6] text-[#57534E]/60 cursor-not-allowed'"
+                                class="px-6 py-2.5 rounded-xl font-bold text-sm transition">
                             Lanjut &rarr;
                         </button>
                     @else
                         <button type="submit"
                                 :disabled="!allAnswered()"
                                 :class="allAnswered()
-                                    ? 'bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-lg shadow-cyan-500/20 cursor-pointer'
-                                    : 'bg-slate-800 text-slate-500 cursor-not-allowed'"
-                                class="px-6 py-2.5 rounded-xl font-display font-bold text-sm transition">
-                            Lihat Class &amp; Masuk Skill Tree
+                                    ? 'bg-[#15803D] hover:bg-[#166534] text-white cursor-pointer'
+                                    : 'bg-[#F4EFE6] text-[#57534E]/60 cursor-not-allowed'"
+                                class="px-6 py-2.5 rounded-xl font-bold text-sm transition">
+                            Simpan Fokus &amp; Mulai
                         </button>
                     @endif
                 </div>
@@ -130,7 +133,7 @@
         @endforeach
     </form>
 
-    <!-- Mode 2: Pilih Manual Class -->
+    <!-- Mode 2: Pilih Manual Topik -->
     <form method="POST" action="{{ route('onboarding.store') }}" x-show="mode === 'manual'" style="display: none;" class="space-y-6">
         @csrf
         <input type="hidden" name="mode" value="manual">
@@ -139,32 +142,26 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             @foreach($classes as $classItem)
                 @php
-                    $ringClass = match($classItem['accent']) {
-                        'amber' => 'border-amber-400 shadow-lg shadow-amber-500/15',
-                        'cyan' => 'border-cyan-400 shadow-lg shadow-cyan-500/15',
-                        'emerald' => 'border-emerald-400 shadow-lg shadow-emerald-500/15',
-                        default => 'border-cyan-400',
-                    };
-                    $textAccent = match($classItem['accent']) {
-                        'amber' => 'text-amber-400',
-                        'cyan' => 'text-cyan-400',
-                        'emerald' => 'text-emerald-400',
-                        default => 'text-cyan-400',
+                    $friendlyRole = match($classItem['name']) {
+                        'The Strategist' => 'Pengelola Keuangan',
+                        'The Vitality' => 'Penjaga Pola Tidur & Energi',
+                        'The Guardian' => 'Penggerak Aksi Hijau',
+                        default => 'Fokus Kebiasaan',
                     };
                 @endphp
                 <button type="button"
                         @click="manualClass = '{{ $classItem['name'] }}'"
                         :class="manualClass === '{{ $classItem['name'] }}'
-                            ? 'bg-slate-900/95 backdrop-blur-xl border-2 {{ $ringClass }}'
-                            : 'bg-slate-900/70 backdrop-blur-md border border-slate-800 hover:border-slate-700 hover:-translate-y-0.5'"
+                            ? 'bg-[#DCFCE7]/50 border-2 border-[#15803D]'
+                            : 'bg-white border border-[#E5DDD0] hover:border-[#15803D]/50'"
                         class="text-left p-6 rounded-2xl transition cursor-pointer flex flex-col justify-between">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-wider {{ $textAccent }}">{{ $classItem['name'] }}</span>
-                        <h3 class="font-display font-bold text-xl text-slate-50 mt-1">{{ $classItem['topic'] }}</h3>
-                        <p class="text-sm text-slate-400 mt-2 leading-relaxed">{{ $classItem['description'] }}</p>
+                        <span class="text-xs font-bold text-[#15803D]">{{ $friendlyRole }}</span>
+                        <h3 class="font-bold text-lg text-[#1C1917] mt-1">{{ $classItem['topic'] }}</h3>
+                        <p class="text-sm text-[#57534E] mt-2 leading-relaxed">{{ $classItem['description'] }}</p>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-slate-800 text-xs font-semibold"
-                         :class="manualClass === '{{ $classItem['name'] }}' ? '{{ $textAccent }}' : 'text-slate-500'">
+                    <div class="mt-4 pt-3 border-t border-[#E5DDD0] text-xs font-semibold"
+                         :class="manualClass === '{{ $classItem['name'] }}' ? 'text-[#15803D]' : 'text-[#57534E]'">
                         <span x-text="manualClass === '{{ $classItem['name'] }}' ? '✓ Terpilih' : 'Klik untuk memilih'"></span>
                     </div>
                 </button>
@@ -175,10 +172,10 @@
             <button type="submit"
                     :disabled="manualClass === ''"
                     :class="manualClass !== ''
-                        ? 'bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-lg shadow-cyan-500/20 cursor-pointer'
-                        : 'bg-slate-800 text-slate-500 cursor-not-allowed'"
-                    class="px-8 py-3 rounded-xl font-display font-bold text-sm transition">
-                Mulai dengan Class Terpilih
+                        ? 'bg-[#15803D] hover:bg-[#166534] text-white cursor-pointer'
+                        : 'bg-[#F4EFE6] text-[#57534E]/60 cursor-not-allowed'"
+                    class="px-8 py-3 rounded-xl font-bold text-sm transition">
+                Mulai dengan Topik Terpilih
             </button>
         </div>
     </form>
