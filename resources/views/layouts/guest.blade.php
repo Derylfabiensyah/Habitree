@@ -18,18 +18,6 @@
 </head>
 <body class="min-h-screen bg-[#FAF6EE] text-[#1C1917] font-sans antialiased selection:bg-[#DCFCE7] selection:text-[#15803D]">
     <div class="min-h-screen flex flex-col justify-center items-center px-4 py-8">
-        <a href="{{ url('/') }}" class="flex items-center gap-3 mb-6 group">
-            <img src="{{ asset('images/logo/habitree-mark.svg') }}"
-                 alt="Logo Habitree"
-                 class="w-11 h-11 rounded-2xl border border-[#E5DDD0] shadow-sm group-hover:scale-105 transition">
-            <div>
-                <div class="font-bold text-2xl tracking-tight text-[#1C1917] leading-none">
-                    Habi<span class="text-[#15803D]">tree</span>
-                </div>
-                <div class="text-xs font-medium text-[#57534E] mt-1">Jurnal Kebiasaan Harian</div>
-            </div>
-        </a>
-
         <div class="w-full max-w-md bg-white border border-[#E5DDD0] rounded-2xl p-6 sm:p-8 shadow-sm">
             {{ $slot ?? '' }}
             @yield('content')
