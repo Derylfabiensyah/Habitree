@@ -124,6 +124,125 @@
         </div>
     </section>
 
+    <!-- Cara Kerja (3 Langkah) -->
+    <section class="py-12 border-t border-[#E5DDD0]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#15803D]">Alur Sederhana</span>
+                <h2 class="font-bold text-2xl sm:text-3xl text-[#1C1917] mt-1">Cara Kerja Habitree</h2>
+                <p class="text-sm text-[#57534E] mt-2">Dirancang ringan agar bisa dipakai sendiri setiap hari tanpa rasa terbebani.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white border border-[#E5DDD0] rounded-2xl p-6">
+                    <div class="text-xs font-bold text-[#15803D] mb-2">01 &bull; CHECK-IN 5 DETIK</div>
+                    <h3 class="font-bold text-lg text-[#1C1917]">Centang Kebiasaan Harian</h3>
+                    <p class="text-sm text-[#57534E] mt-2 leading-relaxed">
+                        Setiap hari cukup centang 3 kebiasaan inti: tidur sebelum 23:30, pengeluaran terkendali, dan 1 aksi hijau (<strong class="text-[#15803D]">+10 Poin</strong> per kebiasaan).
+                    </p>
+                </div>
+
+                <div class="bg-white border border-[#E5DDD0] rounded-2xl p-6">
+                    <div class="text-xs font-bold text-[#C2410C] mb-2">02 &bull; JALUR TUMBUH</div>
+                    <h3 class="font-bold text-lg text-[#1C1917]">Tuntaskan 7 Langkah &amp; Sertifikat</h3>
+                    <p class="text-sm text-[#57534E] mt-2 leading-relaxed">
+                        Tulis refleksi singkat di setiap langkah untuk membuka tahap berikutnya secara langsung hingga <strong class="text-[#1C1917]">Sertifikat Digital</strong> siap cetak.
+                    </p>
+                </div>
+
+                <div class="bg-white border border-[#E5DDD0] rounded-2xl p-6">
+                    <div class="text-xs font-bold text-[#0369A1] mb-2">03 &bull; LINGKAR APRESIASI</div>
+                    <h3 class="font-bold text-lg text-[#1C1917]">Saling Memberi Semangat</h3>
+                    <p class="text-sm text-[#57534E] mt-2 leading-relaxed">
+                        Bagikan progresmu jika mau, dan kirim pesan apresiasi ke anggota lain untuk mendapat <strong class="text-[#15803D]">+5 Poin Apresiasi</strong> tanpa sistem reject.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Maskot Hidup (Sebelum vs Sesudah Check-in) -->
+    <section class="py-12 border-t border-[#E5DDD0] bg-white/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#C2410C]">Maskot Interaktif</span>
+                <h2 class="font-bold text-2xl sm:text-3xl text-[#1C1917] mt-1">Pohonmu Merespons Konsistensimu</h2>
+                <p class="text-sm text-[#57534E] mt-2">Ekspresi pohon Habitree berubah otomatis mengikuti status check-in harianmu.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white border border-[#E5DDD0] rounded-2xl p-6 flex items-center gap-5">
+                    <div class="w-28 h-28 rounded-2xl bg-[#ECFDF5] border border-[#E5DDD0] overflow-hidden shrink-0">
+                        <img src="{{ asset('images/mascot/habitree-waiting.jpg') }}" alt="Maskot Habitree Menunggu" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-full bg-[#F4EFE6] text-[#57534E] text-[11px] font-bold">Belum Check-in Hari Ini</span>
+                        <h3 class="font-bold text-lg text-[#1C1917] mt-2">Menunggu Disapa</h3>
+                        <p class="text-xs text-[#57534E] mt-1 leading-relaxed">
+                            Saat belum ada kebiasaan yang dicentang hari ini, pohonmu tampak lesu menunggu check-in pertamamu.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-[#15803D]/40 rounded-2xl p-6 flex items-center gap-5">
+                    <div class="w-28 h-28 rounded-2xl bg-[#ECFDF5] border border-[#15803D]/25 overflow-hidden shrink-0">
+                        <img src="{{ asset('images/mascot/habitree-happy.jpg') }}" alt="Maskot Habitree Segar" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-full bg-[#DCFCE7] text-[#15803D] text-[11px] font-bold">Sudah Check-in Hari Ini</span>
+                        <h3 class="font-bold text-lg text-[#1C1917] mt-2">Segar &amp; Ceria</h3>
+                        <p class="text-xs text-[#57534E] mt-1 leading-relaxed">
+                            Begitu minimal satu kebiasaan dicentang, tajuk pohon kembali hijau segar dan streak harianmu bertambah.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Singkat & CTA Penutup -->
+    <section class="py-12 border-t border-[#E5DDD0]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div>
+                <div class="text-center mb-8">
+                    <h2 class="font-bold text-2xl text-[#1C1917]">Pertanyaan Umum</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white border border-[#E5DDD0] rounded-2xl p-5">
+                        <h3 class="font-bold text-sm text-[#1C1917]">Apakah bisa dipakai sendiri tanpa menunggu teman?</h3>
+                        <p class="text-xs text-[#57534E] mt-1.5 leading-relaxed">Bisa 100%. Setiap langkah Jalur Tumbuh langsung selesai saat kamu menyimpan refleksi, tanpa harus menunggu persetujuan orang lain.</p>
+                    </div>
+                    <div class="bg-white border border-[#E5DDD0] rounded-2xl p-5">
+                        <h3 class="font-bold text-sm text-[#1C1917]">Berapa lama waktu check-in setiap hari?</h3>
+                        <p class="text-xs text-[#57534E] mt-1.5 leading-relaxed">Cukup 5 detik. Kamu hanya perlu mencentang 1–3 kebiasaan utama dan menambahkan catatan singkat jika perlu.</p>
+                    </div>
+                    <div class="bg-white border border-[#E5DDD0] rounded-2xl p-5">
+                        <h3 class="font-bold text-sm text-[#1C1917]">Bagaimana cara mendapat Sertifikat Digital?</h3>
+                        <p class="text-xs text-[#57534E] mt-1.5 leading-relaxed">Tuntaskan 7 langkah pada salah satu topik hingga Langkah Puncak (Capstone), lalu buka menu Jurnal &amp; Sertifikat untuk mencetak atau menyimpan PDF.</p>
+                    </div>
+                    <div class="bg-white border border-[#E5DDD0] rounded-2xl p-5">
+                        <h3 class="font-bold text-sm text-[#1C1917]">Apakah sudah ada akun demo untuk mencoba?</h3>
+                        <p class="text-xs text-[#57534E] mt-1.5 leading-relaxed">Ya, di halaman Masuk tersedia 6 akun demo siap pakai (dari pemula hingga akun yang sudah menamatkan 7/7 langkah).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Banner -->
+            <div class="bg-[#ECFDF5] border border-[#15803D]/25 rounded-3xl p-8 text-center">
+                <h2 class="font-bold text-2xl text-[#1C1917]">Siap Merawat Kebiasaan Baik Hari Ini?</h2>
+                <p class="text-sm text-[#57534E] mt-2 max-w-xl mx-auto">Mulai dengan kuis singkat 5 pertanyaan untuk menentukan fokus awalmu, atau coba langsung dengan akun demo.</p>
+                <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <a href="{{ route('register') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-bold text-sm transition">
+                        <span>Daftar Gratis</span>
+                    </a>
+                    <a href="{{ route('login') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-[#F4EFE6] border border-[#E5DDD0] text-[#1C1917] font-semibold text-sm transition">
+                        <span>Masuk dengan Akun Demo</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <footer class="border-t border-[#E5DDD0] py-8 text-center text-xs text-[#57534E]">
         Habitree &mdash; Jurnal Kebiasaan Harian &bull; Dibuat untuk konsistensi nyata sehari-hari.
     </footer>
