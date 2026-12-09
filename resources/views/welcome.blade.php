@@ -202,7 +202,7 @@
 
     <!-- FAQ Singkat & CTA Penutup -->
     <section class="py-12 border-t border-[#E5DDD0]">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div>
                 <div class="text-center mb-8">
                     <h2 class="font-bold text-2xl text-[#1C1917]">Pertanyaan Umum</h2>
@@ -228,7 +228,7 @@
             </div>
 
             <!-- CTA Banner -->
-            <div class="bg-[#ECFDF5] border border-[#15803D]/25 rounded-3xl p-8 text-center">
+            <div class="mt-10 bg-[#ECFDF5] border border-[#15803D]/25 rounded-3xl p-8 text-center">
                 <h2 class="font-bold text-2xl text-[#1C1917]">Siap Merawat Kebiasaan Baik Hari Ini?</h2>
                 <p class="text-sm text-[#57534E] mt-2 max-w-xl mx-auto">Mulai dengan kuis singkat 5 pertanyaan untuk menentukan fokus awalmu, atau coba langsung dengan akun demo.</p>
                 <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
