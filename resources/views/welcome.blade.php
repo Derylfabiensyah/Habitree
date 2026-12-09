@@ -65,7 +65,7 @@
                         </a>
                         <a href="{{ route('login') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-[#F4EFE6] border border-[#E5DDD0] text-[#1C1917] font-semibold text-sm transition">
                             <i data-lucide="log-in" class="w-4 h-4 text-[#57534E]"></i>
-                            <span>Masuk dengan Akun Demo</span>
+                            <span>Masuk ke Akun</span>
                         </a>
                     </div>
                 </div>
@@ -221,8 +221,8 @@
                         <p class="text-xs text-[#57534E] mt-1.5 leading-relaxed">Tuntaskan 7 langkah pada salah satu topik hingga Langkah Puncak (Capstone), lalu buka menu Jurnal &amp; Sertifikat untuk mencetak atau menyimpan PDF.</p>
                     </div>
                     <div class="bg-white border border-[#E5DDD0] rounded-2xl p-5">
-                        <h3 class="font-bold text-sm text-[#1C1917]">Apakah sudah ada akun demo untuk mencoba?</h3>
-                        <p class="text-xs text-[#57534E] mt-1.5 leading-relaxed">Ya, di halaman Masuk tersedia 6 akun demo siap pakai (dari pemula hingga akun yang sudah menamatkan 7/7 langkah).</p>
+                        <h3 class="font-bold text-sm text-[#1C1917]">Apakah Lingkar Apresiasi aman dan positif?</h3>
+                        <p class="text-xs text-[#57534E] mt-1.5 leading-relaxed">Ya, kamu bebas memilih untuk membagikan refleksi atau menyimpannya pribadi, dan komunitas hanya bisa memberi pesan semangat positif.</p>
                     </div>
                 </div>
             </div>
@@ -230,13 +230,13 @@
             <!-- CTA Banner -->
             <div class="mt-10 bg-[#ECFDF5] border border-[#15803D]/25 rounded-3xl p-8 text-center">
                 <h2 class="font-bold text-2xl text-[#1C1917]">Siap Merawat Kebiasaan Baik Hari Ini?</h2>
-                <p class="text-sm text-[#57534E] mt-2 max-w-xl mx-auto">Mulai dengan kuis singkat 5 pertanyaan untuk menentukan fokus awalmu, atau coba langsung dengan akun demo.</p>
+                <p class="text-sm text-[#57534E] mt-2 max-w-xl mx-auto">Mulai dengan kuis singkat 5 pertanyaan untuk menentukan fokus awalmu, atau masuk jika sudah memiliki akun.</p>
                 <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
                     <a href="{{ route('register') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-bold text-sm transition">
                         <span>Daftar Gratis</span>
                     </a>
                     <a href="{{ route('login') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-[#F4EFE6] border border-[#E5DDD0] text-[#1C1917] font-semibold text-sm transition">
-                        <span>Masuk dengan Akun Demo</span>
+                        <span>Masuk</span>
                     </a>
                 </div>
             </div>
